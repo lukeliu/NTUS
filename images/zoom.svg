@@ -1,0 +1,42 @@
+<svg width="50" height="50" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg" style="overflow: hidden;">
+  <style>
+    .corner-l {
+      fill: none;
+      stroke: #948367; /* 這裡可修改線條顏色 */
+      stroke-width: 7; /* 這裡可修改線條粗細 */
+      stroke-linecap: square;
+      transform-origin: 25px 25px;
+      animation: cornerLoop 3s infinite ease-in-out;
+      transform: rotate(90deg);
+    }
+
+    @keyframes cornerLoop {
+      /* 0% ~ 15%: 維持原始 40px 大小 */
+      0%, 15% {
+        transform: scale(0.75) rotate(90deg);
+        opacity: 1;
+      }
+      /* 55%: 放大超出 50px 畫面外並淡出消失 */
+      35% {
+        transform: scale(1.65) rotate(90deg);
+        opacity: 0;
+      }
+      /* 56%: 保持透明狀態縮回原始 40px 位置 */
+      36% {
+        transform: scale(0.75) rotate(90deg);
+        opacity: 0;
+      }
+      /* 85% ~ 100%: Fade 淡入回到 40px */
+      65%, 100% {
+        transform: scale(0.75) rotate(90deg);
+        opacity: 1;
+      }
+    }
+  </style>
+
+  <!-- 左上角 L (與右下角合起來為 40x40px 範圍：座標 5 到 45) -->
+  <path class="corner-l" d="M 5 20 L 5 5 L 20 5" />
+
+  <!-- 右下角 L -->
+  <path class="corner-l" d="M 45 30 L 45 45 L 30 45" />
+</svg>

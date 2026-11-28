@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>以檔案紀錄臺大故事 - 完整系列播放清單</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background-color: #f4f4f4;
+    padding: 40px 20px;
+    color: #333;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* ================= 上方主視覺區 ================= */
+  .main-stage {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 32px;
+    align-items: stretch;
+  }
+  .video-wrapper {
+    flex: 1;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+  .video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  /* 全畫面（劇場滿版）狀態樣式 */
+  .video-wrapper.is-fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    border-radius: 0;
+    aspect-ratio: auto;
+  }
+  .exit-fs-btn {
+    display: none;
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.4);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: background 0.2s;
+  }
+  .exit-fs-btn:hover { background: #2b6cb0; }
+  .video-wrapper.is-fullscreen + .exit-fs-btn { display: block; }
+
+  .info-card {
+    width: 208px;
+    flex-shrink: 0;
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+  }
+  /* 系列圓形徽章（實際專案請直接替換成 <img>） */
+  .series-badge {
+    width: 155px;
+    height: 155px;
+    margin: 10px auto;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 60%, #f3ebd3 100%);
+    border: 5px solid #d4af37;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: 900;
+    color: #4a3b22;
+    line-height: 1.25;
+  }
+  .series-badge span.sm { font-size: 15px; color: #8c6d2e; }
+  .series-badge span.lg { font-size: 28px; letter-spacing: 2px; }
+  
+  .info-ep {
+    color: #2b6cb0;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+  .info-title {
+    font-size: 17px;
+    line-height: 1.45;
+    font-weight: 500;
+    color: #222;
+    margin-bottom: 16px;
+  }
+
+  /* 全畫面切換按鈕 */
+  .fullscreen-btn {
+    width: 100%;
+    padding: 10px 14px;
+    background-color: #2b6cb0;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background-color 0.2s, transform 0.1s;
+  }
+  .fullscreen-btn:hover { background-color: #1e4e8c; }
+  .fullscreen-btn:active { transform: scale(0.98); }
+
+  /* ================= 下方集數選擇列 ================= */
+  .playlist-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    margin: 0 -42px;
+  }
+  .nav-btn {
+    background: none;
+    border: none;
+    font-size: 34px;
+    color: #777;
+    cursor: pointer;
+    padding: 8px 4px;
+    user-select: none;
+    transition: color 0.2s;
+    flex-shrink: 0;
+  }
+  .nav-btn:hover { color: #111; }
+
+  .playlist-track {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding: 6px 2px;
+    width: 100%;
+  }
+  .playlist-track::-webkit-scrollbar { display: none; }
+
+  .ep-item {
+    flex: 0 0 calc((100% - 84px) / 7);
+    min-width: 145px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .ep-item:hover { transform: translateY(-3px); }
+  
+  .ep-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 8px;
+    border: 3px solid #fff;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: bold;
+    font-size: 18px;
+    transition: border-color 0.2s;
+    background-color: #000;
+  }
+  .ep-item.active .ep-thumb {
+    box-shadow: 0 4px 10px rgba(43, 108, 176, 0.25);
+    position: relative;
+  }
+  .ep-item.active .ep-thumb:after {
+    content: '';
+    width: 30px;
+    height: 30px;
+    background: url(images/playing.svg) 50% 50% no-repeat;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .ep-thumb:hover {
+    border-color: #ff0033;
+    box-shadow: 0 4px 10px rgba(43, 108, 176, 0.25);
+  }
+  .ep-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .ep-item.active .ep-thumb img {
+    opacity: .5;
+  }
+  .ep-num {
+    font-size: 13px;
+    color: #2b6cb0;
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+  .ep-name {
+    font-size: 13px;
+    line-height: 1.4;
+    color: #333;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ================= RWD 響應式斷點 ================= */
+  @media (max-width: 992px) {
+    .main-stage { flex-direction: column; gap: 16px; }
+    .info-card {
+      width: 100%;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 24px;
+    }
+    .info-text { flex: 1; }
+    .info-title { margin-bottom: 0; }
+    .fullscreen-btn { width: auto; flex-shrink: 0; padding: 10px 16px; }
+    .series-badge { width: 90px; height: 90px; margin: 0; flex-shrink: 0; border-width: 3px; }
+    .series-badge span.sm { font-size: 11px; }
+    .series-badge span.lg { font-size: 18px; }
+  }
+
+  @media (max-width: 768px) {
+    body { padding: 16px 12px; }
+    .video-wrapper, .info-card { border-radius: 12px; }
+    .info-card { flex-wrap: wrap; padding: 16px; gap: 14px; }
+    .series-badge { width: 72px; height: 72px; }
+    .series-badge span.sm { font-size: 10px; }
+    .series-badge span.lg { font-size: 15px; }
+    .info-ep { font-size: 14px; margin-bottom: 4px; }
+    .info-title { font-size: 15px; }
+    .fullscreen-btn { width: 100%; }
+    .nav-btn { display: none; }
+    .ep-item { flex: 0 0 42%; min-width: 135px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- 上方雙欄 -->
+  <div class="main-stage">
+    <div class="video-wrapper" id="video-wrapper">
+      <iframe 
+        id="yt-player" 
+        src="" 
+        allow="autoplay; encrypted-media; fullscreen" 
+        allowfullscreen 
+        webkitallowfullscreen 
+        mozallowfullscreen>
+      </iframe>
+    </div>
+    <!-- <button class="exit-fs-btn" id="exit-fs-btn">✕ 退出全畫面</button> -->
+
+    <div class="info-card">
+      <div class="series-badge">
+        <span class="sm">以檔案</span>
+        <span class="lg">紀錄</span>
+        <span class="sm">臺大故事</span>
+      </div>
+      <div class="info-text">
+        <div class="info-ep" id="current-ep">EP01</div>
+        <div class="info-title" id="current-title">載入中...</div>
+      </div>
+      <button class="fullscreen-btn" id="btn-fullscreen">
+        <span>⛶</span> 全畫面播放
+      </button>
+    </div>
+  </div>
+
+  <!-- 下方選集列 -->
+  <div class="playlist-bar">
+    <button class="nav-btn" id="prev-btn" aria-label="上一頁">&#10094;</button>
+    <div class="playlist-track" id="playlist-track"></div>
+    <button class="nav-btn" id="next-btn" aria-label="下一頁">&#10095;</button>
+  </div>
+</div>
+
+<script>
+$(document).ready(function() {
+  const PLAYLIST_ID = "PLk6LIzBzCO5eVhmgYfrWEneYreYGzCfDc";
+
+  // ★ 請將每集的 11 碼 YouTube 影片 ID 填入 id: "" 欄位中，系統會自動套用 mqdefault.jpg 縮圖
+  const episodes = [
+    { id: "FLFf_qcd0PE", ep: "EP01", title: "先生世家，家道中落努力逆襲的台灣故事" },
+    { id: "YM3gT1dwPsI", ep: "EP02", title: "台大校長的讀書方法，不公平的保送制度" },
+    { id: "3P0KGQPs4HQ", ep: "EP03", title: "實習醫師時期的無力感，老祖母的眼淚" },
+    { id: "eDVy6n2WiEA", ep: "EP04", title: "陳校長與夫人兩人一生的相互扶持的故事" },
+    { id: "QMGhKqawAQU", ep: "EP05", title: "小兒外科，不容遲疑的抉擇 / 仁醫身影" },
+    { id: "P7MG0QDP_9U", ep: "EP06", title: "忠仁忠義分割 / 全球首例男性連體嬰手術" },
+    { id: "8nBc3220N8k", ep: "EP07", title: "打破白色巨塔的官派制度 / 醫學教育改革" },
+    { id: "rGf8KEUA-ro", ep: "EP08", title: "台大校長怒斥：這是對學術最大的侮辱!!!" },
+    { id: "OzGbtdOG09k", ep: "EP09", title: "國立臺灣大學校長遴選，首次民選過程" },
+    { id: "s701_p1FwHg", ep: "EP10", title: "陳維昭就任國立臺灣大學９th 校長(1993)" },
+    { id: "XgXOfAjxtVM", ep: "EP11", title: "調查台大哲學系事件，還原歷史真相" },
+    { id: "DyjxPP03dBs", ep: "EP12", title: "教官，請退出台大 / 堅持大學自主的過程" },
+    { id: "MA-7lse9DR0", ep: "EP13", title: "台大校長的用人哲學，創建高績效團隊" },
+    { id: "ZqjKNQsC6ok", ep: "EP14", title: "總統府喝咖啡，府方關切台大醫人事的經過" },
+    { id: "IxBR-mbcgHQ", ep: "EP15", title: "阿扁市長時，台大的借調風波｜黨職問題" },
+    { id: "aq1af_-ruvs", ep: "EP16", title: "台大藝術季、杜鵑花節、勞動服務課程" },
+    { id: "dOswNvavtnE", ep: "EP17", title: "兩岸頂尖大學合作．台大與北京大學交流的起點" },
+    { id: "wZwmE2-xj0o", ep: "EP18", title: "牛津大學主動找台大合作｜法國雙學位制｜東京大學簽約すぐ" },
+    { id: "KqQB5FOhsgY", ep: "EP19", title: "台大參與的國際性大學組織｜國際性學術會議" },
+    { id: "6yuvkc1NADI", ep: "EP20", title: "國立臺灣大學：水源、竹北、雲林，三個新校區" },
+    { id: "e4AjRqBN5QA", ep: "EP21", title: "台大漂亮嗎！？｜舟山路整建、瑠公圳復原" },
+    { id: "8Zmpuu9MwAc", ep: "EP22", title: "不能讓老教授們流離失所｜台大校產的維護、土地產權登錄" },
+    { id: "QpxgIPJubZM", ep: "EP23", title: "台大校友會成立｜設校務基金制度並開拓各界捐款先例" },
+    { id: "XSZzEQ2Ji8U", ep: "EP24", title: "民間捐建台大的教學館｜博理館、明達館、積學館、霖澤館、萬才館" },
+    { id: "XdbjFmurC2g", ep: "EP25", title: "BOT、OT、特殊經營管理模式｜台大的經驗分享" },
+    { id: "vyAC1QPNkTI", ep: "EP26", title: "5年500億．邁向頂尖大學計畫｜國際一流大學" },
+    { id: "XtNhWzrany8", ep: "EP27", title: "產學合作：產業界、學界共同研究｜共創雙贏回饋社會" },
+    { id: "jw7x_0BdTic", ep: "EP28", title: "台大需肩負的社會責任｜深耕教育、健全附設機構、保護原始林地" },
+    { id: "-rNXE3sqyOs", ep: "EP29", title: "921地震、SARS疫情，國立臺灣大學與全民站在一起" },
+    { id: "8uIt4f2Lm-4", ep: "EP30", title: "塑造台大校園文化及學風｜大學自治的過程與精髓" },
+    { id: "emaGniZ8uaE", ep: "EP31", title: "校長12年間，組織規程修訂及提升教學品質政策" },
+    { id: "yCMMWbDijjc", ep: "EP32", title: "各大學校長連署，８次重大聯合聲明｜台大長程校務發展白皮書" },
+    { id: "wyZb0MwlOQI", ep: "EP33", title: "台大校長是我最珍貴的職位" }
+  ];
+
+  const $player = $("#yt-player");
+  const $wrapper = $("#video-wrapper");
+  const $currentEp = $("#current-ep");
+  const $currentTitle = $("#current-title");
+  const $track = $("#playlist-track");
+
+  // 渲染 33 張集數卡片（自動套用中等畫質 320x180 mqdefault.jpg 縮圖）
+  $.each(episodes, function(index, item) {
+    const thumbHtml = item.id
+      ? `<img src="https://img.youtube.com/vi/${item.id}/mqdefault.jpg" alt="${item.ep}" loading="lazy" onerror="this.style.display='none'; this.parentNode.innerText='${item.ep}';">`
+      : item.ep;
+
+    const html = `
+      <div class="ep-item" data-index="${index}">
+        <div class="ep-thumb">${thumbHtml}</div>
+        <div class="ep-num">${item.ep}</div>
+        <div class="ep-name">${item.title}</div>
+      </div>
+    `;
+    $track.append(html);
+  });
+
+  // 切換影片（若有填入單集 id 就直接載入該影片，未填 id 則自動退回使用播放清單 index 播放）
+  function loadEpisode(index, autoplay) {
+    const item = episodes[index];
+    const autoParam = autoplay ? 1 : 0;
+    const listIndex = index + 1;
+    
+    const embedUrl = item.id
+      ? `https://www.youtube.com/embed/${item.id}?list=${PLAYLIST_ID}&rel=0&fs=1&autoplay=${autoParam}`
+      : `https://www.youtube.com/embed?listType=playlist&list=${PLAYLIST_ID}&index=${listIndex}&rel=0&fs=1&autoplay=${autoParam}`;
+
+    $player.attr("src", embedUrl);
+    $currentEp.text(item.ep);
+    $currentTitle.text(item.title);
+
+    $(".ep-item").removeClass("active").eq(index).addClass("active");
+  }
+
+  // 全畫面播放控制
+  function enterFullscreen() {
+    const elem = $wrapper[0];
+    if (elem.requestFullscreen) {
+      elem.requestFullscreen();
+    } else if (elem.webkitRequestFullscreen) {
+      elem.webkitRequestFullscreen();
+    } else if (elem.msRequestFullscreen) {
+      elem.msRequestFullscreen();
+    } else {
+      $wrapper.addClass("is-fullscreen");
+    }
+  }
+
+  function exitFullscreen() {
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+    }
+    $wrapper.removeClass("is-fullscreen");
+  }
+
+  $("#btn-fullscreen").on("click", enterFullscreen);
+  $("#exit-fs-btn").on("click", exitFullscreen);
+
+  $(document).on("keydown", function(e) {
+    if (e.key === "Escape") exitFullscreen();
+  });
+
+  $track.on("click", ".ep-item", function() {
+    const index = $(this).data("index");
+    loadEpisode(index, true);
+
+    if ($(window).width() <= 992) {
+      $("html, body").animate({
+        scrollTop: $(".main-stage").offset().top - 16
+      }, 300);
+    }
+  });
+
+  $("#prev-btn").on("click", function() {
+    const step = $track.width() * 0.7;
+    $track.stop().animate({ scrollLeft: $track.scrollLeft() - step }, 350);
+  });
+
+  $("#next-btn").on("click", function() {
+    const step = $track.width() * 0.7;
+    $track.stop().animate({ scrollLeft: $track.scrollLeft() + step }, 350);
+  });
+
+  loadEpisode(0, false);
+});
+</script>
+
+</body>
+</html>
