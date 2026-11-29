@@ -329,9 +329,19 @@
             var index = "";
             var urls = ["082006054R.webp","082006539R.webp","082009521-1.webp","082009521-2.webp","082012228R.webp","082013097校訓-3.webp","082013097校訓-4.webp","083001024R.webp","083006191R-2.webp","083008195R-1.webp","083008195R-2.webp","083008195R-3.webp","084007316R-1.webp","084007316R-2.webp","084007316R-3.webp","084007319R-1.webp","084007319R-2.webp","086002847R.webp","086003316R-2.webp","087002646R-1.webp","087002646R-2.webp","087002646R-3.webp","087003919R-1.webp","087016861校法.webp","088003596校秘-2.webp","089016353-2.webp","089016353-3.webp","089030103-2.webp","089030103-3.webp","090005276校人-2.webp","1795693476512.webp","大學廣場-1.webp","大學廣場-2.webp"];
             var currentZoomCleanup = null;
+            var currentPhotoFile = null;
+            var currentRenderModeKey = null;
 
-            function isTouchMode() {
-                return window.innerWidth <= 992 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+            function isTouchDevice() {
+                return !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+            }
+
+            function isMobileHintMode() {
+                return window.innerWidth <= 992 || isTouchDevice();
+            }
+
+            function isAllZoomMode() {
+                return window.innerWidth <= 1650 || isTouchDevice();
             }
 
             function destroyBigPhotoZoom() {
@@ -678,35 +688,30 @@
 
             function renderBigPhoto(filename) {
                 destroyBigPhotoZoom();
+                currentPhotoFile = filename;
                 var $bigPhoto = $('#Big_Photo');
                 $bigPhoto.html('');
 
                 var isUrlImg = urls.indexOf(filename) !== -1;
-                var touchMode = isTouchMode();
+                var allZoom = isAllZoomMode();
+                var mobileHint = isMobileHintMode();
+                currentRenderModeKey = (isUrlImg || allZoom ? 'zoom' : 'extm') + ':' + (mobileHint ? 'mobile' : 'desktop');
+
                 var imgClass = 'img-fluid photo' + (isUrlImg ? ' big_pic' : '');
                 var $img = $('<img class="' + imgClass + '" src="./data/img/' + filename + '" alt="">');
                 $bigPhoto.append($img);
 
-                if (isUrlImg) {
-                    // urls 橫式圖：桌機滾輪＋拖曳，手機雙指縮放＋單指拖拉
+                if (isUrlImg || allZoom) {
+                    // urls 橫式圖 或 視窗 <= 1650px／觸控裝置之全部圖片：皆支援滾輪縮放、兩指縮放、單指拖拉及操作提示
                     initBigPhotoZoom($bigPhoto, $img, {
                         enableWheel: true,
                         enableMouseDrag: true,
                         enableTouch: true,
                         showUI: true,
-                        hintText: touchMode ? '雙指縮放 · 單指拖拉 · 雙點還原' : '滾輪縮放 · 拖曳移動 · 雙擊還原'
-                    });
-                } else if (touchMode) {
-                    // 手機／觸控直式圖：停用 extm，改為雙指縮放＋單指拖拉（同步支援窄視窗滑鼠拖曳）
-                    initBigPhotoZoom($bigPhoto, $img, {
-                        enableWheel: false,
-                        enableMouseDrag: true,
-                        enableTouch: true,
-                        showUI: true,
-                        hintText: '雙指縮放 · 單指拖拉 · 雙點還原'
+                        hintText: mobileHint ? '雙指縮放 · 單指拖拉 · 雙點還原' : '滾輪縮放 · 拖曳移動 · 雙擊還原'
                     });
                 } else {
-                    // 桌機直式圖：維持原本 extm 放大鏡，同時保留觸控筆電雙指縮放支援
+                    // 寬視窗 (> 1650px) 桌機直式圖：維持原本 extm 放大鏡，同時保留觸控筆電雙指縮放支援
                     $img.extm({
                         squareOverlay: true,
                     });
@@ -719,6 +724,15 @@
                     });
                 }
             }
+
+            $(window).on('resize', function() {
+                if (!currentPhotoFile || !$('#showModal').hasClass('show')) return;
+                var isUrlImg = urls.indexOf(currentPhotoFile) !== -1;
+                var nextModeKey = (isUrlImg || isAllZoomMode() ? 'zoom' : 'extm') + ':' + (isMobileHintMode() ? 'mobile' : 'desktop');
+                if (nextModeKey !== currentRenderModeKey) {
+                    renderBigPhoto(currentPhotoFile);
+                }
+            });
 
             // Func : SetData
             // Desc : 設定文物資訊面板的內容
@@ -772,6 +786,8 @@
             // Func : ClearData
             // Desc : 清除文物資訊面板的內容
             function Clear_Data() {
+                currentPhotoFile = null;
+                currentRenderModeKey = null;
                 destroyBigPhotoZoom();
                 $("#Label_Date, #Label_Subject_Zh, #Label_Subject_EN, #Label_Summary_ZH, #Label_Summary_EN, #Label_link, #Big_Photo, #List_Photo .scroll").html('');
             }
