@@ -2985,6 +2985,128 @@ section.about {
     pointer-events: none;
 }
 
+/* about02.html #Big_Photo 可縮放容器（桌機 urls 橫式圖 & 手機全部圖） */
+#Big_Photo.zoom-active {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#Big_Photo.zoom-active .img-fluid.photo.zoomable {
+    pointer-events: auto;
+    float: none;
+    margin: 0;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    transform-origin: center center;
+    will-change: transform;
+    cursor: zoom-in;
+    -webkit-user-drag: none;
+}
+
+#Big_Photo.zoom-active.is-zoomed .img-fluid.photo.zoomable {
+    cursor: grab;
+}
+
+#Big_Photo.zoom-active.is-dragging .img-fluid.photo.zoomable {
+    cursor: grabbing;
+}
+
+#Big_Photo .zoom-hint {
+    position: absolute;
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%);
+    z-index: 20;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.68);
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.4;
+    white-space: nowrap;
+    pointer-events: none;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transition: opacity 0.4s ease;
+}
+
+#Big_Photo .zoom-hint.is-faded {
+    opacity: 0.28;
+}
+
+#Big_Photo .zoom-controls {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.68);
+    color: #fff;
+    font-size: 13px;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+#Big_Photo .zoom-controls button {
+    background: transparent;
+    border: none;
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    outline: none;
+}
+
+#Big_Photo .zoom-controls button:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+#Big_Photo .zoom-controls .zoom-level {
+    min-width: 44px;
+    text-align: center;
+    font-size: 12px;
+}
+
+#Big_Photo .zoom-controls .zoom-reset {
+    width: auto;
+    padding: 0 8px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+@media (max-width: 580px) {
+    #Big_Photo .zoom-hint {
+        font-size: 12px;
+        padding: 4px 10px;
+        top: 6px;
+    }
+    #Big_Photo .zoom-controls {
+        right: 8px;
+        bottom: 8px;
+        gap: 4px;
+        padding: 3px 6px;
+    }
+}
+
 @media (max-width: 1650px) {
     #history1 {
         background: none;

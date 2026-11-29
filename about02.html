@@ -328,6 +328,397 @@
 
             var index = "";
             var urls = ["082006054R.webp","082006539R.webp","082009521-1.webp","082009521-2.webp","082012228R.webp","082013097校訓-3.webp","082013097校訓-4.webp","083001024R.webp","083006191R-2.webp","083008195R-1.webp","083008195R-2.webp","083008195R-3.webp","084007316R-1.webp","084007316R-2.webp","084007316R-3.webp","084007319R-1.webp","084007319R-2.webp","086002847R.webp","086003316R-2.webp","087002646R-1.webp","087002646R-2.webp","087002646R-3.webp","087003919R-1.webp","087016861校法.webp","088003596校秘-2.webp","089016353-2.webp","089016353-3.webp","089030103-2.webp","089030103-3.webp","090005276校人-2.webp","1795693476512.webp","大學廣場-1.webp","大學廣場-2.webp"];
+            var currentZoomCleanup = null;
+
+            function isTouchMode() {
+                return window.innerWidth <= 992 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+            }
+
+            function destroyBigPhotoZoom() {
+                if (typeof currentZoomCleanup === 'function') {
+                    currentZoomCleanup();
+                    currentZoomCleanup = null;
+                }
+                $('#oElement').remove();
+                $('#Big_Photo .extm').remove();
+                $('#Big_Photo').removeClass('zoom-active is-zoomed is-dragging');
+            }
+
+            function initBigPhotoZoom($container, $img, opts) {
+                var container = $container[0];
+                var img = $img[0];
+                if (!container || !img) return;
+
+                var MIN_SCALE = 1;
+                var MAX_SCALE = 5;
+                var DOUBLE_ZOOM = 2.5;
+                var state = { scale: 1, tx: 0, ty: 0 };
+                var isActivated = !opts.touchOnlyLazyActivate;
+
+                var $hint = null;
+                var $controls = null;
+                var $level = null;
+                var fadeTimer = null;
+
+                function fadeHint() {
+                    if ($hint) $hint.addClass('is-faded');
+                }
+
+                function mountUI(hintText) {
+                    if ($controls) return;
+                    $container.addClass('zoom-active');
+                    $img.addClass('zoomable').attr('draggable', 'false');
+
+                    $hint = $('<div class="zoom-hint" aria-hidden="true"></div>').text(hintText);
+                    $controls = $(
+                        '<div class="zoom-controls">' +
+                            '<button type="button" class="zoom-out" aria-label="縮小">−</button>' +
+                            '<span class="zoom-level">100%</span>' +
+                            '<button type="button" class="zoom-in" aria-label="放大">+</button>' +
+                            '<button type="button" class="zoom-reset" aria-label="重置縮放">重置</button>' +
+                        '</div>'
+                    );
+                    $level = $controls.find('.zoom-level');
+                    $container.append($hint, $controls);
+
+                    fadeTimer = window.setTimeout(fadeHint, 3500);
+
+                    $controls.on('mousedown touchstart dblclick', function(e) {
+                        e.stopPropagation();
+                    });
+                    $controls.find('.zoom-in').on('click', function(e) {
+                        e.stopPropagation();
+                        zoomCenter(state.scale * 1.35, true);
+                    });
+                    $controls.find('.zoom-out').on('click', function(e) {
+                        e.stopPropagation();
+                        zoomCenter(state.scale / 1.35, true);
+                    });
+                    $controls.find('.zoom-reset').on('click', function(e) {
+                        e.stopPropagation();
+                        resetZoom(true);
+                    });
+                }
+
+                function activateLazyTouch() {
+                    if (isActivated) return;
+                    isActivated = true;
+                    $('#oElement').remove();
+                    $container.find('.extm').remove();
+                    $img.off('mouseenter mouseleave mousemove');
+                    mountUI('雙指縮放 · 單指拖拉 · 雙點還原');
+                }
+
+                if (isActivated && opts.showUI) {
+                    mountUI(opts.hintText);
+                }
+
+                function clamp() {
+                    var rect = container.getBoundingClientRect();
+                    var baseW = img.offsetWidth;
+                    var baseH = img.offsetHeight;
+                    if (baseW > 0 && baseH > 0) {
+                        var maxTx = Math.max(0, (baseW * state.scale - rect.width) / 2);
+                        var maxTy = Math.max(0, (baseH * state.scale - rect.height) / 2);
+                        state.tx = Math.max(-maxTx, Math.min(maxTx, state.tx));
+                        state.ty = Math.max(-maxTy, Math.min(maxTy, state.ty));
+                    }
+                }
+
+                function applyTransform(animate) {
+                    clamp();
+                    img.style.transition = animate ? 'transform 0.2s ease-out' : 'none';
+                    img.style.transform = 'translate3d(' + state.tx.toFixed(2) + 'px, ' + state.ty.toFixed(2) + 'px, 0) scale(' + state.scale.toFixed(4) + ')';
+                    $container.toggleClass('is-zoomed', state.scale > 1.001);
+                    if ($level) {
+                        $level.text(Math.round(state.scale * 100) + '%');
+                    }
+                }
+
+                function resetZoom(animate) {
+                    state.scale = 1;
+                    state.tx = 0;
+                    state.ty = 0;
+                    applyTransform(animate);
+                    fadeHint();
+                }
+
+                function zoomAt(nextScale, clientX, clientY, animate) {
+                    nextScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, nextScale));
+                    if (nextScale <= 1.001) {
+                        resetZoom(animate);
+                        return;
+                    }
+                    var rect = container.getBoundingClientRect();
+                    var px = clientX - rect.left - rect.width / 2;
+                    var py = clientY - rect.top - rect.height / 2;
+                    var ratio = nextScale / state.scale;
+                    state.tx = px - (px - state.tx) * ratio;
+                    state.ty = py - (py - state.ty) * ratio;
+                    state.scale = nextScale;
+                    applyTransform(animate);
+                    fadeHint();
+                }
+
+                function zoomCenter(nextScale, animate) {
+                    var rect = container.getBoundingClientRect();
+                    zoomAt(nextScale, rect.left + rect.width / 2, rect.top + rect.height / 2, animate);
+                }
+
+                // 桌機滾輪縮放（僅 urls 項目）
+                function onWheel(e) {
+                    if (!opts.enableWheel) return;
+                    e.preventDefault();
+                    var factor = e.ctrlKey
+                        ? Math.exp(-e.deltaY * 0.01)
+                        : (e.deltaY < 0 ? 1.15 : (1 / 1.15));
+                    zoomAt(state.scale * factor, e.clientX, e.clientY, false);
+                }
+
+                // 桌機滑鼠拖曳與雙擊（僅 urls 項目）
+                var isMouseDragging = false;
+                var dragStartX = 0, dragStartY = 0, startTx = 0, startTy = 0;
+
+                function onMouseDown(e) {
+                    if (!opts.enableMouseDrag || e.button !== 0) return;
+                    if ($(e.target).closest('.zoom-controls').length) return;
+                    if (state.scale <= 1.001) return;
+                    e.preventDefault();
+                    isMouseDragging = true;
+                    dragStartX = e.clientX;
+                    dragStartY = e.clientY;
+                    startTx = state.tx;
+                    startTy = state.ty;
+                    $container.addClass('is-dragging');
+                    fadeHint();
+                }
+
+                function onMouseMove(e) {
+                    if (!isMouseDragging) return;
+                    state.tx = startTx + (e.clientX - dragStartX);
+                    state.ty = startTy + (e.clientY - dragStartY);
+                    applyTransform(false);
+                }
+
+                function onMouseUp() {
+                    if (!isMouseDragging) return;
+                    isMouseDragging = false;
+                    $container.removeClass('is-dragging');
+                }
+
+                function onDblClick(e) {
+                    if (!opts.enableMouseDrag) return;
+                    if ($(e.target).closest('.zoom-controls').length) return;
+                    e.preventDefault();
+                    if (state.scale > 1.05) {
+                        resetZoom(true);
+                    } else {
+                        zoomAt(DOUBLE_ZOOM, e.clientX, e.clientY, true);
+                    }
+                }
+
+                // 手機／觸控：兩指捏合縮放 + 單指拖拉 + 雙點切換（所有圖片皆支援）
+                var isPinching = false;
+                var isTouchDragging = false;
+                var pinchStartDist = 0, pinchStartScale = 1;
+                var pinchStartMidX = 0, pinchStartMidY = 0;
+                var pinchStartTx = 0, pinchStartTy = 0;
+                var touchStartX = 0, touchStartY = 0, touchStartTx = 0, touchStartTy = 0;
+                var lastTapTime = 0, lastTapX = 0, lastTapY = 0;
+
+                function getTouchDist(t1, t2) {
+                    var dx = t2.clientX - t1.clientX;
+                    var dy = t2.clientY - t1.clientY;
+                    return Math.sqrt(dx * dx + dy * dy);
+                }
+
+                function onTouchStart(e) {
+                    if (!opts.enableTouch) return;
+                    if ($(e.target).closest('.zoom-controls').length) return;
+
+                    if (e.touches.length === 2) {
+                        e.preventDefault();
+                        activateLazyTouch();
+                        isPinching = true;
+                        isTouchDragging = false;
+                        lastTapTime = 0;
+                        var t1 = e.touches[0], t2 = e.touches[1];
+                        pinchStartDist = Math.max(1, getTouchDist(t1, t2));
+                        pinchStartScale = state.scale;
+                        pinchStartMidX = (t1.clientX + t2.clientX) / 2;
+                        pinchStartMidY = (t1.clientY + t2.clientY) / 2;
+                        pinchStartTx = state.tx;
+                        pinchStartTy = state.ty;
+                        $container.addClass('is-dragging');
+                        fadeHint();
+                    } else if (e.touches.length === 1 && isActivated) {
+                        var t = e.touches[0];
+                        var now = Date.now();
+                        var tapDist = Math.sqrt(Math.pow(t.clientX - lastTapX, 2) + Math.pow(t.clientY - lastTapY, 2));
+                        if (now - lastTapTime < 300 && tapDist < 25) {
+                            e.preventDefault();
+                            lastTapTime = 0;
+                            isTouchDragging = false;
+                            if (state.scale > 1.05) {
+                                resetZoom(true);
+                            } else {
+                                zoomAt(DOUBLE_ZOOM, t.clientX, t.clientY, true);
+                            }
+                            return;
+                        }
+                        lastTapTime = now;
+                        lastTapX = t.clientX;
+                        lastTapY = t.clientY;
+
+                        if (state.scale > 1.001) {
+                            e.preventDefault();
+                            isTouchDragging = true;
+                            touchStartX = t.clientX;
+                            touchStartY = t.clientY;
+                            touchStartTx = state.tx;
+                            touchStartTy = state.ty;
+                            $container.addClass('is-dragging');
+                            fadeHint();
+                        }
+                    }
+                }
+
+                function onTouchMove(e) {
+                    if (!opts.enableTouch) return;
+                    if (e.touches.length === 2 && isPinching) {
+                        e.preventDefault();
+                        var t1 = e.touches[0], t2 = e.touches[1];
+                        var dist = getTouchDist(t1, t2);
+                        var midX = (t1.clientX + t2.clientX) / 2;
+                        var midY = (t1.clientY + t2.clientY) / 2;
+                        var nextScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, pinchStartScale * (dist / pinchStartDist)));
+                        if (nextScale <= 1.001) {
+                            state.scale = 1;
+                            state.tx = 0;
+                            state.ty = 0;
+                        } else {
+                            var rect = container.getBoundingClientRect();
+                            var startPx = pinchStartMidX - rect.left - rect.width / 2;
+                            var startPy = pinchStartMidY - rect.top - rect.height / 2;
+                            var curPx = midX - rect.left - rect.width / 2;
+                            var curPy = midY - rect.top - rect.height / 2;
+                            var ratio = nextScale / pinchStartScale;
+                            state.scale = nextScale;
+                            state.tx = curPx - (startPx - pinchStartTx) * ratio;
+                            state.ty = curPy - (startPy - pinchStartTy) * ratio;
+                        }
+                        applyTransform(false);
+                    } else if (e.touches.length === 1 && isTouchDragging && state.scale > 1.001) {
+                        e.preventDefault();
+                        var t = e.touches[0];
+                        state.tx = touchStartTx + (t.clientX - touchStartX);
+                        state.ty = touchStartTy + (t.clientY - touchStartY);
+                        applyTransform(false);
+                    }
+                }
+
+                function onTouchEnd(e) {
+                    if (!opts.enableTouch) return;
+                    if (isPinching && e.touches.length === 1 && state.scale > 1.001) {
+                        // 兩指放開剩一指時平滑銜接為單指拖拉
+                        isPinching = false;
+                        isTouchDragging = true;
+                        touchStartX = e.touches[0].clientX;
+                        touchStartY = e.touches[0].clientY;
+                        touchStartTx = state.tx;
+                        touchStartTy = state.ty;
+                    } else if (e.touches.length < 2) {
+                        isPinching = false;
+                        if (e.touches.length === 0) {
+                            isTouchDragging = false;
+                            $container.removeClass('is-dragging');
+                        }
+                    }
+                }
+
+                function onResize() {
+                    if (isActivated) {
+                        applyTransform(false);
+                    }
+                }
+
+                if (opts.enableWheel) container.addEventListener('wheel', onWheel, { passive: false });
+                if (opts.enableMouseDrag) {
+                    container.addEventListener('mousedown', onMouseDown);
+                    container.addEventListener('dblclick', onDblClick);
+                    window.addEventListener('mousemove', onMouseMove);
+                    window.addEventListener('mouseup', onMouseUp);
+                }
+                if (opts.enableTouch) {
+                    container.addEventListener('touchstart', onTouchStart, { passive: false });
+                    container.addEventListener('touchmove', onTouchMove, { passive: false });
+                    container.addEventListener('touchend', onTouchEnd);
+                    container.addEventListener('touchcancel', onTouchEnd);
+                }
+                window.addEventListener('resize', onResize);
+
+                currentZoomCleanup = function() {
+                    if (fadeTimer) window.clearTimeout(fadeTimer);
+                    if (opts.enableWheel) container.removeEventListener('wheel', onWheel);
+                    if (opts.enableMouseDrag) {
+                        container.removeEventListener('mousedown', onMouseDown);
+                        container.removeEventListener('dblclick', onDblClick);
+                        window.removeEventListener('mousemove', onMouseMove);
+                        window.removeEventListener('mouseup', onMouseUp);
+                    }
+                    if (opts.enableTouch) {
+                        container.removeEventListener('touchstart', onTouchStart);
+                        container.removeEventListener('touchmove', onTouchMove);
+                        container.removeEventListener('touchend', onTouchEnd);
+                        container.removeEventListener('touchcancel', onTouchEnd);
+                    }
+                    window.removeEventListener('resize', onResize);
+                };
+            }
+
+            function renderBigPhoto(filename) {
+                destroyBigPhotoZoom();
+                var $bigPhoto = $('#Big_Photo');
+                $bigPhoto.html('');
+
+                var isUrlImg = urls.indexOf(filename) !== -1;
+                var touchMode = isTouchMode();
+                var imgClass = 'img-fluid photo' + (isUrlImg ? ' big_pic' : '');
+                var $img = $('<img class="' + imgClass + '" src="./data/img/' + filename + '" alt="">');
+                $bigPhoto.append($img);
+
+                if (isUrlImg) {
+                    // urls 橫式圖：桌機滾輪＋拖曳，手機雙指縮放＋單指拖拉
+                    initBigPhotoZoom($bigPhoto, $img, {
+                        enableWheel: true,
+                        enableMouseDrag: true,
+                        enableTouch: true,
+                        showUI: true,
+                        hintText: touchMode ? '雙指縮放 · 單指拖拉 · 雙點還原' : '滾輪縮放 · 拖曳移動 · 雙擊還原'
+                    });
+                } else if (touchMode) {
+                    // 手機／觸控直式圖：停用 extm，改為雙指縮放＋單指拖拉（同步支援窄視窗滑鼠拖曳）
+                    initBigPhotoZoom($bigPhoto, $img, {
+                        enableWheel: false,
+                        enableMouseDrag: true,
+                        enableTouch: true,
+                        showUI: true,
+                        hintText: '雙指縮放 · 單指拖拉 · 雙點還原'
+                    });
+                } else {
+                    // 桌機直式圖：維持原本 extm 放大鏡，同時保留觸控筆電雙指縮放支援
+                    $img.extm({
+                        squareOverlay: true,
+                    });
+                    initBigPhotoZoom($bigPhoto, $img, {
+                        enableWheel: false,
+                        enableMouseDrag: false,
+                        enableTouch: true,
+                        showUI: false,
+                        touchOnlyLazyActivate: true
+                    });
+                }
+            }
 
             // Func : SetData
             // Desc : 設定文物資訊面板的內容
@@ -368,21 +759,10 @@
                     $("#List_Photo div").html('');
                     if(dbData["photos"] !== undefined) {
                         for (var i = 0; i < dbData["photos"].length; i++) {
-                            $("#List_Photo .scroll").append('<img class="img-fluid photo" src="./data/img/'+dbData["photos"][i]+'" big="/data/img/'+dbData["photos"][i]+'" alt="">');
+                            $("#List_Photo .scroll").append('<img class="img-fluid photo" src="./data/img/'+dbData["photos"][i]+'" big="/data/img/'+dbData["photos"][i]+'" data-file="'+dbData["photos"][i]+'" alt="">');
                         };
-                        $("#Big_Photo").html('');
-
-                        var setbigpic = '';
-                        for(i = 0; i < urls.length; i++){
-                            if(dbData["photos"][0] === urls[i]) setbigpic = ' big_pic';
-                            console.log('big_pic');
-                        }
-                        $("#Big_Photo").append('<img class="img-fluid photo'+ setbigpic +'" src="./data/img/'+dbData["photos"][0]+'" alt="">');
+                        renderBigPhoto(dbData["photos"][0]);
                         $("#List_Photo .photo").first().addClass('active');
-                        
-                        $("#Big_Photo .photo").extm({
-                            squareOverlay:true,
-                        });
                     }
                 }else{
                     SetData(thisIndex, 'default');
@@ -392,6 +772,7 @@
             // Func : ClearData
             // Desc : 清除文物資訊面板的內容
             function Clear_Data() {
+                destroyBigPhotoZoom();
                 $("#Label_Date, #Label_Subject_Zh, #Label_Subject_EN, #Label_Summary_ZH, #Label_Summary_EN, #Label_link, #Big_Photo, #List_Photo .scroll").html('');
             }
 
@@ -446,27 +827,14 @@
             });
 
             $('#List_Photo').on('click', '.photo', function(e) {
-                $('#oElement').remove();
-
                 $('#List_Photo .photo').removeClass('active');
                 $(this).addClass('active');
-                $('#Big_Photo').html('');
-                var big = $('#List_Photo .photo.active').attr('big');
-                var setbigpic = '';
-                for(i = 0; i < urls.length; i++){
-                    if(big === ('/data/img/' + urls[i])){
-                        setbigpic = ' big_pic';
-                    }
+                var filename = $(this).attr('data-file');
+                if (!filename) {
+                    var big = $(this).attr('big') || '';
+                    filename = big.replace(/^\/?data\/img\//, '');
                 }
-                
-                var pathname = window.location.pathname;
-                var path1 = pathname.substring(0, pathname.lastIndexOf('/'));
-                var url = location.origin + path1;
-                $("#Big_Photo").append('<img class="img-fluid photo'+ setbigpic +'" src="'+ url + big +'" alt="">');
-
-                $("#Big_Photo .photo").extm({
-                    squareOverlay:true,
-                });
+                renderBigPhoto(filename);
             });
 
 
@@ -476,9 +844,12 @@
                 // console.log('index : '+index);
                 SetData(index, 'default');
             });
+
+            $('#showModal').on('hidden.bs.modal', function() {
+                Clear_Data();
+            });
             
             $('#showModal .close').click(function(){
-                $('#oElement').remove();
                 Clear_Data();
             });
 
