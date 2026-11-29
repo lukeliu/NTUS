@@ -5,28 +5,28 @@ var _Data = {
         "twdate": "民國82年5月20日",
         "passed": false,
         "subject": {
-            "zh": "臺大檢送校長候選人報教育部擇聘。 ",
+            "zh": "臺大檢送校長候選人報教育部擇聘。",
             "en": "NTU Submitted Candidate for President Appointments to the Ministry of Education."
         },
         "summary": {
             "zh": "本校依5月14日臨時校務會議選推結果，由陳維昭、郭光雄兩位先生得票超過出席人數之半數，報請教育部擇聘。",
-            "en": "According to the results of the special university meeting on May 14, two gentlemen, Chen Wei-Chao and郭光雄, received more than half of the votes, and the university reported to the Ministry of Education for selection."
+            "en": "According to the results of the special University Council meeting on May 14, two candidates, Wei-Jao Chen and Kuang-Hsiung Kuo, received more than half of the votes, and the university submitted their names to the Ministry of Education for selection and appointment."
         },
         "photos": [
             "082009521-1.webp", "082009521-2.webp"
         ]
     },
     "02": {
-        "date": "1993",
+        "date": "1993.6.19",
         "twdate": "民國82年6月19日",
         "passed": false,
         "subject": {
             "zh": "臺大教授兼醫學院院長陳維昭先生接任臺大校長。",
-            "en": "Mr. Chen Wei-Chao, a professor at NTU and former dean of the College of Medicine, assumed the position of president of the university."
+            "en": "Professor Wei-Jao Chen, Dean of the College of Medicine at NTU, assumed the position of President of NTU."
         },
         "summary": {
             "zh": "經行政院核定本校校長由臺大教授兼醫學院院長陳維昭先生接任。",
-            "en": "According to the decision of the Executive Yuan, the president of the university will be assumed by Mr. Chen Wei-Chao, a professor at NTU and former dean of the College of Medicine."
+            "en": "With the approval of the Executive Yuan, Professor Wei-Jao Chen, Dean of the College of Medicine at NTU, assumed the position of President of the university."
         },
         "photos": [
             "082006054R.webp"
@@ -39,11 +39,11 @@ var _Data = {
         "icon": "list_pic1.png",
         "subject": {
             "zh": "陳維昭先生繼任國立臺灣大學第9任校長。",
-            "en": "Mr. Chen Wei-Chao succeeded as the 9th President of National Taiwan University."
+            "en": "Dr. Wei-Jao Chen served as the 9th President of National Taiwan University."
         },
         "summary": {
-            "zh": "在教育部長郭為藩的監交下，本校校長一職由陳維昭涔教授繼任。",
-            "en": "Under the supervision of the Minister of Education, Mr. Chen Wei-Chao succeeded as the president of the university."
+            "zh": "在教育部長郭為藩的監交下，本校校長一職由陳維昭教授繼任。",
+            "en": "Under the supervision of Minister of Education Kuo Wei-fan, Professor Wei-Jao Chen succeeded as President of National Taiwan University."
         },
         "photos": [
             "082011754校人-亮點-誓詞.webp"
@@ -190,12 +190,12 @@ var _Data = {
         "twdate": "民國83年2月18日",
         "passed": false,
         "subject": {
-            "zh": "大公告進行公館校地民宅的拆遷。",
+            "zh": "臺大公告進行公館校地民宅的拆遷。",
             "en": "Announcement for the Demolition of Civilian Houses on NTU's Gongguan Campus."
         },
         "summary": {
             "zh": "本校為興建校舍，擬於83年4月29日後拆除已徵收地上之建物，特公告周知限期自行拆除搬遷完畢，以利興建工程進行。",
-            "en": "In order to construct new facilities, the university plans to demolish existing buildings on the征用土地上 after April 29, 1994. This announcement is made to inform all parties concerned and request them to complete the demolition and relocation within the specified period for the smooth progress of the construction project."
+            "en": "In order to construct new facilities, the university plans to demolish existing buildings on the expropriated land after April 29, 1994. This announcement is made to inform all parties concerned and request them to complete the demolition and relocation within the specified period for the smooth progress of the construction project."
         },
         "photos": [
             "083002263校總-1.webp","083002263校總-2.webp","083002263校總-3.webp"
@@ -248,7 +248,7 @@ var _Data = {
         "passed": true,
         "subject": {
             "zh": "臺大夜間部招生回歸夜大聯招。",
-            "en": "NTU's evening division admissions回归 evening university joint recruitment."
+            "en": "NTU's evening division admissions returned to the joint evening university entrance examination."
         },
         "summary": {
             "zh": "本校夜間部招生回歸夜大聯招，各學系大一共同科目之國文及英文領域由學生依興趣選課。",
@@ -263,11 +263,11 @@ var _Data = {
         "icon": "list_pic4.png",
         "subject": {
             "zh": "教育部核定臺大兒童醫院籌備處設置要點。",
-            "en": "The Ministry of Education approved the establishment plan for the NTU Children's Hospital筹备处."
+            "en": "The Ministry of Education approved the establishment regulations for the Preparatory Office of NTU Children's Hospital."
         },
         "summary": {
-            "zh": "臺大醫院為了兒童醫療的進展，早於73年5月即開始籲請國家籌設兒童醫院，經行政院及教育局准予修正核定通過「國立臺灣大學醫學院附設兒童醫院籌備處設置要點」。",
-            "en": "The Ministry of Education approved the establishment plan for the NTU Children's Hospital筹备处."
+            "zh": "臺大醫院為了兒童醫療的進展，早於73年5月即開始籲請國家籌設兒童醫院，經行政院及教育部准予修正核定通過「國立臺灣大學醫學院附設兒童醫院籌備處設置要點」。",
+            "en": "To advance pediatric medicine, NTU Hospital began advocating for the establishment of a national children's hospital as early as May 1984. The Executive Yuan and the Ministry of Education subsequently approved the revised 'Regulations for the Establishment of the Preparatory Office of the National Taiwan University Hospital Children's Hospital'."
         },
         "photos": [
             "083008195R-1.webp","083008195R-2.webp","083008195R-3.webp"
@@ -293,12 +293,12 @@ var _Data = {
         "twdate": "民國83年11月14日",
         "passed": false,
         "subject": {
-            "zh": "臺大函請軍方限期謄空交還現占用之土地。",
+            "zh": "臺大函請軍方限期騰空交還現占用之土地。",
             "en": "National Taiwan University requested the military to clear and return the occupied land within a specified timeframe."
         },
         "summary": {
             "zh": "本校為維護校產，函催陸軍總部及八一七醫院儘速排除占用，騰空交還土地。",
-            "en": "National Taiwan University requested the military to clear and return the occupied land within a specified timeframe."
+            "en": "To safeguard university property, NTU sent an official letter urging the Army Headquarters and the 817 Military Hospital to cease occupation and vacate and return the land as soon as possible."
         },
         "photos": [
             "083020343校總-1.webp","083020343校總-2.webp"
@@ -331,7 +331,7 @@ var _Data = {
         },
         "summary": {
             "zh": "本校為建立和開展與北大教育學術交流關係，促進友好合作，本著平等互惠原則，雙方簽署「臺大與北大學術交流備忘錄」。",
-            "en": "National Taiwan University and Peking University signed a memorandum of understanding for academic exchange."
+            "en": "To establish and develop educational and academic exchange relations with Peking University and promote friendly cooperation based on the principles of equality and reciprocity, both sides signed the 'Memorandum of Understanding for Academic Exchange between NTU and Peking University'."
         },
         "photos": [
             "084004250校聯-亮點-備忘錄-1.webp","084004250校聯-亮點-備忘錄-2.webp","084004250校聯-亮點-備忘錄-3.webp"
@@ -380,7 +380,7 @@ var _Data = {
         },
         "summary": {
             "zh": "本校84年6月30日校務會議通過，針對本校哲學系事件之處理做出兩項決議。",
-            "en": "The board of directors of NTU passed two resolutions regarding the handling of the philosophy department incident on June 30, 1995."
+            "en": "On June 30, 1995, the NTU University Council passed two resolutions regarding the handling of the Philosophy Department Incident."
         },
         "photos": [
             "084008703校秘-1.webp","084008703校秘-2.webp"
@@ -422,8 +422,8 @@ var _Data = {
             "en": "Regulations for the Receipt, Custody, and Utilization of Institutional Development Funds at National Universities."
         },
         "summary": {
-            "zh": "行政院通過「國立大學校院校務基金收入保管及運用辦法」，意使國立大學校院，不須全面仰賴政府編列預算補助，必須自籌部分經費，以減輕政府的負擔。首波選定臺灣大學、清華大學、交通大學、成功大學、臺灣科技大學等 5 所經費自籌比例較高的學校於85年7月日日起正式試辦。",
-            "en": "The Executive Yuan approved the 'Regulations for the Receipt, Custody, and Utilization of Institutional Development Funds at National Universities', aiming to reduce the universities' dependence on government budget allocations by requiring them to raise part of the funds independently, thereby alleviating the government's burden. The first batch of selected universities includes National Taiwan University, Tsinghua University, National Chiao Tung University, National Sun Yat-sen University, and National Taiwan University of Science and Technology, which have relatively high self-raised funding proportions. These universities will officially pilot the program starting July 1, 1996."
+            "zh": "行政院通過「國立大學校院校務基金收支保管及運用辦法」，意使國立大學校院，不須全面仰賴政府編列預算補助，必須自籌部分經費，以減輕政府的負擔。首波選定臺灣大學、清華大學、交通大學、成功大學、臺灣科技大學等 5 所經費自籌比例較高的學校於85年7月1日起正式試辦。",
+            "en": "The Executive Yuan approved the 'Regulations for the Receipt, Custody, and Utilization of Institutional Development Funds at National Universities', aiming to reduce the universities' dependence on government budget allocations by requiring them to raise part of the funds independently, thereby alleviating the government's burden. The first batch of selected universities includes National Taiwan University, National Tsing Hua University, National Chiao Tung University, National Cheng Kung University, and National Taiwan University of Science and Technology, which have relatively high self-raised funding proportions. These universities will officially pilot the program starting July 1, 1996."
         },
         "photos": [
             "084007316R-1.webp","084007316R-2.webp","084007316R-3.webp"
@@ -483,11 +483,11 @@ var _Data = {
         "passed": true,
         "subject": {
             "zh": "臺大通過校長陳維昭教授第1任期續任案。",
-            "en": "NTU approved the reappointment of President Chen Wei-Chao for his first term."
+            "en": "NTU approved the reappointment of President Wei-Jao Chen for his first term."
         },
         "summary": {
             "zh": "本校84學年度第2學期臨時校務會議投票通過校長陳維昭教授的第一任期續任案。",
-            "en": "The temporary university council meeting of the second semester of the 84th academic year voted to approve the reappointment of Professor Chen Wei-Chao for his first term as president."
+            "en": "The temporary university council meeting of the second semester of the 84th academic year voted to approve the reappointment of Professor Wei-Jao Chen for his first term as president."
         }
     },
     "33": {
@@ -517,7 +517,7 @@ var _Data = {
         "links": ["https://press.ntu.edu.tw/"],
         "icon": "list_pic8.png",
         "subject": {
-            "zh": "教育部核定臺大出版中心設置辦法。<br>臺大邀請貴賓參加本校首屆「臺大杜鵑花節」揭幕式。",
+            "zh": "教育部核定臺大出版中心設置辦法。",
             "en": "The Ministry of Education approved the establishment regulations for the NTU Publishing Center."
         },
         "summary": {
@@ -603,7 +603,7 @@ var _Data = {
         },
         "summary": {
             "zh": "本校「四六事件資料蒐集小組」於6月的校務會議上正式提出總結報告。這是本校針對1949年發生於臺大與師大的白色恐怖歷史「四六事件」，進行官方資料蒐集與歷史平反的重要里程碑。",
-            "en": "NTU 'April 6th Incident Data Collection Group' submits summary report."
+            "en": "NTU's 'April 6th Incident Data Collection Group' formally submitted its final report at the June University Council meeting. This marked an important milestone in the university's official documentation and historical redress of the 1949 White Terror 'April 6th Incident' at NTU and NTNU."
         },
         "photos": [
             "086010062校秘-1.webp","086010062校秘-2.webp","086010062校秘-3.webp"
@@ -652,8 +652,8 @@ var _Data = {
             "en": "NTU passes the 'National Taiwan University Faculty Evaluation Criteria'."
         },
         "summary": {
-            "zh": "本校為提昇教師榮譽，增進教學、研究與服務水準，特訂定「國立臺灣大學教師評估準則」。  ",
-            "en": "To enhance the quality of teaching and research while considering overall development, NTU passed the 'Evaluation Regulations for Teaching and Research Units' in a university council meeting, to be fully implemented in the following academic year (86th academic year). This system, chaired by the university president, is designed to complete a comprehensive review of all colleges, departments, institutes, and research centers within 3 to 5 years."
+            "zh": "本校為提昇教師榮譽，增進教學、研究與服務水準，特訂定「國立臺灣大學教師評估準則」。",
+            "en": "To uphold faculty honor and enhance the standards of teaching, research, and service, the university formulated the 'National Taiwan University Faculty Evaluation Criteria'."
         },
         "photos": [
             "087001251校秘-1.webp","087001251校秘-2.webp","087001251校秘-3.webp"
@@ -728,9 +728,9 @@ var _Data = {
     "46": {
         "date": "1998.7.29",
         "twdate": "民國87年7月29日",
-        "passed": false,
+        "passed": true,
         "link_title": [
-            "尊賢館捐建紀要，圖片-尊賢館簽約儀式 "
+            "尊賢館捐建紀要"
         ],
         "links": [
             "https://sec.ntu.edu.tw/epaper/article.asp?num=688&sn=3461"
@@ -742,10 +742,7 @@ var _Data = {
         "summary": {
             "zh": "吳尊賢先生感念過去40多年來受到臺大醫院的照顧，且臺大為國家培育無數人才，因此決定捐贈新台幣 2 億元給臺灣大學興建大樓，創下當時企業捐款國內大學的最高額紀錄。大樓也由臺大特別命名為「尊賢館」以示感謝與尊敬。",
             "en": "Mr. Wu Zunxian, in gratitude for the care he received from NTU Hospital over the past 40 years and recognizing NTU's role in nurturing countless talents for the nation, decided to donate 200 million TWD to National Taiwan University for the construction of a building. This donation set a record at the time for the highest corporate donation to a domestic university. In appreciation and respect, NTU named the building 'Zunxian Hall'."
-        },
-        "photos": [
-            "087002646R-1.webp","087002646R-2.webp","087002646R-3.webp"
-        ]
+        }
     },
     "47": {
         "date": "1998.10.8",
@@ -810,7 +807,7 @@ var _Data = {
             "en": "NTU establishes a planning team for the Yunlin campus."
         },
         "summary": {
-            "zh": "本校基於未來教學研究與發展推廣之考量，成立雲林校區規劃小組，由陳正宏副效長擔任召集人。",
+            "zh": "本校基於未來教學研究與發展推廣之考量，成立雲林校區規劃小組，由陳正宏副校長擔任召集人。",
             "en": "The university has established a planning team for the Yunlin campus, with Vice President Chen Ching-hung serving as the chairperson."
         },
         "photos": [
@@ -837,12 +834,12 @@ var _Data = {
     },
     "52": {
         "date": "1999",
-        "twdate": "陳校長於畢業紀念冊題字勉勵畢業生",
+        "twdate": "民國87學年度畢業紀念冊",
         "passed": false,
         "icon": "list_pic11.png",
         "subject": {
-            "zh": "陳校長於畢業紀念冊題字勉勵畢業生 ",
-            "en": "President Chen wrote an inscription in the graduation commemorative book to encourage the graduates. "
+            "zh": "陳校長於畢業紀念冊題字勉勵畢業生",
+            "en": "President Chen wrote an inscription in the graduation commemorative book to encourage the graduates."
         },
         "summary": {
             "zh": "資料來源-臺大圖書館特藏組",
@@ -864,7 +861,7 @@ var _Data = {
         },
         "summary": {
             "zh": "本校陳維昭校長率全校師生發起「捍衛校地守夜活動」爭取收回國軍817醫院之土地，後為臺大醫院公館院區。",
-            "en": "President Chen Wei-Chao of NTU led the entire faculty and student body in initiating a 'Vigil to Defend Campus Land' to reclaim the land of the National Military 817 Hospital, which later became the Gongguan campus of NTU Hospital."
+            "en": "President Wei-Jao Chen of NTU led the entire faculty and student body in initiating a 'Vigil to Defend Campus Land' to reclaim the land of the National Military 817 Hospital, which later became the Gongguan campus of NTU Hospital."
         }
     },
     "54": {
@@ -882,11 +879,11 @@ var _Data = {
         "icon": "list_pic12.png",
         "subject": {
             "zh": "臺大法學院更名為社會科學院，並成立法律學院。",
-            "en": "The Law School of NTU is renamed as the College of Social Sciences, and the Law School is established."
+            "en": "The College of Law of NTU is renamed as the College of Social Sciences, and the College of Law is established."
         },
         "summary": {
             "zh": "本校「法學院」更名為「社會科學院」，所屬的「法律學系」則獨立改制為「法律學院」，為本校第10個學院。",
-            "en": "The Law School of NTU is renamed as the College of Social Sciences, and the Law School is established."
+            "en": "NTU's 'College of Law' was renamed the 'College of Social Sciences', while its 'Department of Law' was reorganized into an independent 'College of Law', becoming the university's 10th college."
         }
     },
     "55": {
@@ -974,11 +971,11 @@ var _Data = {
         "passed": false,
         "subject": {
             "zh": "教育部同意臺大電機學院更名為電機資訊學院。",
-            "en": "The Ministry of Education agrees to rename the Department of Electrical Engineering to the Department of Electrical and Computer Engineering."
+            "en": "The Ministry of Education approved renaming NTU's College of Electrical Engineering to the College of Electrical Engineering and Computer Science."
         },
         "summary": {
             "zh": "教育部同意本校「電機學院」正式更名為「電機資訊學院」，工學院的「資訊工程學系暨研究所」也改隸至電機資訊學院。",
-            "en": "The Ministry of Education has approved the official renaming of NTU's 'College of Electrical Engineering' to the 'College of Electrical and Computer Engineering', and the 'Department and Graduate Institute of Computer Science and Information Engineering' from the College of Engineering has also been transferred to the College of Electrical and Computer Engineering."
+            "en": "The Ministry of Education has approved the official renaming of NTU's 'College of Electrical Engineering' to the 'College of Electrical Engineering and Computer Science', and the 'Department and Graduate Institute of Computer Science and Information Engineering' from the College of Engineering has also been transferred to the College of Electrical Engineering and Computer Science."
         },
         "photos": [
             "089006927.webp"
@@ -990,11 +987,11 @@ var _Data = {
         "passed": true,
         "subject": {
             "zh": "臺大通過校長陳維昭教授第2任期續任案。",
-            "en": "The university approves the reappointment of President Chen Wei-zhao for his second term."
+            "en": "The university approves the reappointment of President Wei-Jao Chen for his second term."
         },
         "summary": {
             "zh": "本校88學年度第2學期臨時校務會議通過校長陳維昭教授的第2任期續任案。",
-            "en": "The temporary university council meeting of the second semester of the 88th academic year voted to approve the reappointment of Professor Chen Wei-zhao for his second term as president."
+            "en": "The temporary university council meeting of the second semester of the 88th academic year voted to approve the reappointment of Professor Wei-Jao Chen for his second term as president."
         }
     },
     "61": {
@@ -1044,6 +1041,7 @@ var _Data = {
         "date": "2000.12.12",
         "twdate": "民國89年12月12日",
         "passed": false,
+        "link_title": ["環境保護暨職業安全衛生中心"],
         "links": ["https://esh.ntu.edu.tw/#/"],
         "subject": {
             "zh": "教育部核定「臺大環境保護暨職業<br>安全衛生中心設置辦法」。",
@@ -1155,7 +1153,7 @@ var _Data = {
     "70": {
         "year": "Y2003",
         "date": "2003.9.10",
-        "twdate": "民國91年9月27日",
+        "twdate": "民國92年9月10日",
         "passed": true,
         "links": ["https://cols.ntu.edu.tw"],
         "subject": {
@@ -1188,8 +1186,6 @@ var _Data = {
         "date": "2004.2.13",
         "twdate": "民國93年2月13日",
         "passed": false,
-        "icon": "list_pic18.png",
-        "links": ["https://www.ylh.gov.tw/"],
         "subject": {
             "zh": "教育部同意署立雲林醫院改制臺大醫院雲林分院。",
             "en": "The Ministry of Education has approved the restructuring of the Yunlin Hospital (under the Department of Health) into the Yunlin Branch of National Taiwan University Hospital."
@@ -1203,6 +1199,21 @@ var _Data = {
         ]
     },
     "73": {
+        "date": "2004.4.1",
+        "twdate": "民國93年4月1日",
+        "passed": true,
+        "icon": "list_pic18.png",
+        "links": ["https://www.ylh.gov.tw/"],
+        "subject": {
+            "zh": "署立雲林醫院改制「臺大醫院雲林分院」。",
+            "en": "Department of Health Yunlin Hospital restructured into the \"NTU Hospital Yunlin Branch\"."
+        },
+        "summary": {
+            "zh": "行政院衛生署雲林醫院正式改制為「國立臺灣大學醫學院附設醫院雲林分院」，大幅提升臺灣中南部地區的醫療服務量能。",
+            "en": "The Department of Health Yunlin Hospital was formally restructured into the \"Yunlin Branch of the National Taiwan University Hospital,\" significantly enhancing medical service capacity in central and southern Taiwan."
+        }
+    },
+    "74": {
         "date": "2004.8",
         "twdate": "民國93年8月",
         "passed": true,
@@ -1217,7 +1228,7 @@ var _Data = {
             "en": "The Hospital Affiliated to the National Taipei College of Nursing was formally integrated as the \"Bei-Hu Branch of the National Taiwan University Hospital.\""
         }
     },
-    "74": {
+    "75": {
         "year": "Y2005",
         "date": "2005.3.19",
         "twdate": "民國94年3月19日",
@@ -1235,7 +1246,7 @@ var _Data = {
             "大學廣場-1.webp","大學廣場-2.webp"
         ]
     },
-    "75": {
+    "76": {
         "date": "2005.6.15",
         "twdate": "民國94年6月15日",
         "passed": false,
@@ -1251,12 +1262,18 @@ var _Data = {
             "094017439.webp"
         ]
     },
-    "76": {
+    "77": {
         "date": "2005.6.22",
         "twdate": "民國94年6月22日",
         "passed": true,
-        "link_title": ["臺灣大學校史館"],
-        "links": ["https://historygallery.ntu.edu.tw/index.html"],
+        "link_title": [
+            "臺灣大學校史館",
+            "臺大校史館粉絲專頁"
+        ],
+        "links": [
+            "https://historygallery.ntu.edu.tw/index.html",
+            "https://www.facebook.com/NTU.Musms.HistGall/?locale=zh_TW"
+        ],
         "icon": "list_pic21.png",
         "subject": {
             "zh": "臺大校史館揭牌開幕。",
@@ -1264,10 +1281,10 @@ var _Data = {
         },
         "summary": {
             "zh": "本校校史館在舊總圖書館二樓中央大閱覽室舉行揭牌開幕儀式，由時任校長陳維昭，以及前校長虞兆中、李嗣涔等人共同揭牌，同年11月7日正式對外開放參觀並提供導覽服務。",
-            "en": "The University History Gallery held its unveiling and opening ceremony in the central reading room on the second floor of the Old Main Library. The unveiling was jointly performed by the then-President Chen Wei-jhao, along with former Presidents Yu Chao-chung and Lee Si-chen. On November 7 of the same year, the gallery officially opened to the public, offering guided tours."
+            "en": "The University History Gallery held its unveiling and opening ceremony in the central reading room on the second floor of the Old Main Library. The unveiling was jointly performed by the then-President Wei-Jao Chen, along with former Presidents Yu Chao-chung and Lee Si-chen. On November 7 of the same year, the gallery officially opened to the public, offering guided tours."
         }
     },
-    "77": {
+    "78": {
         "date": "2005.6.22",
         "twdate": "民國94年6月22日",
         "passed": true,
@@ -1275,21 +1292,21 @@ var _Data = {
         "links": ["https://press.ntu.edu.tw/tw/publish/show.php?act=book&refer=ntup_book00013&page=3&field=bser"],
         "subject": {
             "zh": "臺大出版《國立臺灣大學校史稿：1928～2004》。",
-            "en": "NTU Press published *Draft History of National Taiwan University: 1928–2004*."
+            "en": "NTU Press published <i>Draft History of National Taiwan University: 1928–2004</i>."
         },
         "summary": {
             "zh": "本校出版中心6月出版的《國立臺灣大學校史稿：1928～2004》，是由項潔主編、丁亮等撰述，全書共分為十大專篇，全面梳理臺大從1928年日治時期「臺北帝國大學」創校至2004年間的發展脈絡。但因受限於體例和資料，略於前而詳於後；另因修纂時間稍嫌匆促，內容或有缺謬之處，唯有留待日後補正，這也是本書以「校史稿」為名之由。",
-            "en": "Published in June by the NTU Press, *Draft History of National Taiwan University: 1928–2004*—edited by Hsiang Chieh and authored by Ding Liang and others—is organized into ten thematic sections. It provides a comprehensive overview of the university’s development, spanning from its founding in 1928 as \"Taihoku Imperial University\" (during the period of Japanese rule) through 2004. However, due to constraints regarding the chosen format and available source materials, the coverage is less detailed for the earlier periods and more extensive for the later years. Furthermore, given the somewhat rushed timeline for compilation, the text may contain omissions or errors; these will need to be addressed and corrected in the future—which is precisely why the work is titled a \"Draft History.\""
+            "en": "Published in June by the NTU Press, <i>Draft History of National Taiwan University: 1928–2004</i>—edited by Hsiang Chieh and authored by Ding Liang and others—is organized into ten thematic sections. It provides a comprehensive overview of the university’s development, spanning from its founding in 1928 as \"Taihoku Imperial University\" (during the period of Japanese rule) through 2004. However, due to constraints regarding the chosen format and available source materials, the coverage is less detailed for the earlier periods and more extensive for the later years. Furthermore, given the somewhat rushed timeline for compilation, the text may contain omissions or errors; these will need to be addressed and corrected in the future—which is precisely why the work is titled a \"Draft History.\""
         }
     },
-    "78": {
+    "79": {
         "date": "2005.6.22",
         "twdate": "民國94年6月22日",
         "passed": false,
         "icon": "list_pic22.png",
         "subject": {
-            "zh": "陳維昭教授卸任臺大校長一職。 ",
-            "en": "Professor Chen Wei-jao has stepped down as President of National Taiwan University."
+            "zh": "陳維昭教授卸任臺大校長一職。",
+            "en": "Professor Wei-Jao Chen has stepped down as President of National Taiwan University."
         },
         "summary": {
             "zh": "在教育部長杜正勝的監交下，本校校長一職正式交棒予李嗣涔教授。",
