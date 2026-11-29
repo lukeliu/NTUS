@@ -361,7 +361,8 @@
 
                 var MIN_SCALE = 1;
                 var MAX_SCALE = 5;
-                var DOUBLE_ZOOM = 2.5;
+                var STEP1_ZOOM = 2.5;
+                var STEP2_ZOOM = 5;
                 var state = { scale: 1, tx: 0, ty: 0 };
                 var isActivated = !opts.touchOnlyLazyActivate;
 
@@ -413,10 +414,11 @@
                 function activateLazyTouch() {
                     if (isActivated) return;
                     isActivated = true;
+                    opts.enableSingleClickZoom = true;
                     $('#oElement').remove();
                     $container.find('.extm').remove();
                     $img.off('mouseenter mouseleave mousemove');
-                    mountUI('雙指縮放 · 單指拖拉 · 雙點還原');
+                    mountUI('單點放大 · 雙指縮放 · 單指拖拉');
                 }
 
                 if (isActivated && opts.showUI) {
@@ -473,6 +475,17 @@
                     zoomAt(nextScale, rect.left + rect.width / 2, rect.top + rect.height / 2, animate);
                 }
 
+                // 單擊／單點三段循環縮放：第1次 250% -> 第2次 500% -> 第3次 還原 100%
+                function cycleSingleZoom(clientX, clientY) {
+                    if (state.scale < STEP1_ZOOM - 0.05) {
+                        zoomAt(STEP1_ZOOM, clientX, clientY, true);
+                    } else if (state.scale < STEP2_ZOOM - 0.05) {
+                        zoomAt(STEP2_ZOOM, clientX, clientY, true);
+                    } else {
+                        resetZoom(true);
+                    }
+                }
+
                 // 桌機滾輪縮放
                 function onWheel(e) {
                     if (!opts.enableWheel) return;
@@ -484,55 +497,64 @@
                     zoomAt(state.scale * factor, e.clientX, e.clientY, false);
                 }
 
-                // 桌機滑鼠拖曳與雙擊
+                // 桌機滑鼠拖曳與單擊三段縮放（250% -> 500% -> 還原）
                 var isMouseDragging = false;
+                var mouseDownValid = false;
+                var mouseMoved = false;
                 var dragStartX = 0, dragStartY = 0, startTx = 0, startTy = 0;
+                var lastTouchTime = 0;
 
                 function onMouseDown(e) {
+                    if (Date.now() - lastTouchTime < 500) return;
                     if (!opts.enableMouseDrag || e.button !== 0) return;
                     if ($(e.target).closest('.zoom-toolbar').length) return;
-                    if (state.scale <= 1.001) return;
                     e.preventDefault();
-                    isMouseDragging = true;
+                    mouseDownValid = true;
+                    mouseMoved = false;
                     dragStartX = e.clientX;
                     dragStartY = e.clientY;
-                    startTx = state.tx;
-                    startTy = state.ty;
-                    $container.addClass('is-dragging');
+                    if (state.scale > 1.001) {
+                        isMouseDragging = true;
+                        startTx = state.tx;
+                        startTy = state.ty;
+                        $container.addClass('is-dragging');
+                    }
                 }
 
                 function onMouseMove(e) {
+                    if (mouseDownValid) {
+                        var moveDist = Math.sqrt(Math.pow(e.clientX - dragStartX, 2) + Math.pow(e.clientY - dragStartY, 2));
+                        if (moveDist > 6) mouseMoved = true;
+                    }
                     if (!isMouseDragging) return;
                     state.tx = startTx + (e.clientX - dragStartX);
                     state.ty = startTy + (e.clientY - dragStartY);
                     applyTransform(false);
                 }
 
-                function onMouseUp() {
-                    if (!isMouseDragging) return;
-                    isMouseDragging = false;
-                    $container.removeClass('is-dragging');
-                }
-
-                function onDblClick(e) {
-                    if (!opts.enableMouseDrag) return;
-                    if ($(e.target).closest('.zoom-toolbar').length) return;
-                    e.preventDefault();
-                    if (state.scale > 1.05) {
-                        resetZoom(true);
-                    } else {
-                        zoomAt(DOUBLE_ZOOM, e.clientX, e.clientY, true);
+                function onMouseUp(e) {
+                    if (!mouseDownValid && !isMouseDragging) return;
+                    var shouldSingleZoom = mouseDownValid && !mouseMoved && opts.enableSingleClickZoom;
+                    mouseDownValid = false;
+                    if (isMouseDragging) {
+                        isMouseDragging = false;
+                        $container.removeClass('is-dragging');
+                    }
+                    if (shouldSingleZoom) {
+                        cycleSingleZoom(e.clientX, e.clientY);
                     }
                 }
 
-                // 手機／觸控：兩指捏合縮放 + 單指拖拉 + 雙點切換（所有圖片皆支援）
+                // 手機／觸控：單點三段縮放（250% -> 500% -> 還原）+ 兩指捏合縮放 + 單指拖拉
                 var isPinching = false;
                 var isTouchDragging = false;
+                var singleTouchCandidate = false;
+                var singleTouchMoved = false;
+                var singleTouchX = 0, singleTouchY = 0;
                 var pinchStartDist = 0, pinchStartScale = 1;
                 var pinchStartMidX = 0, pinchStartMidY = 0;
                 var pinchStartTx = 0, pinchStartTy = 0;
                 var touchStartX = 0, touchStartY = 0, touchStartTx = 0, touchStartTy = 0;
-                var lastTapTime = 0, lastTapX = 0, lastTapY = 0;
 
                 function getTouchDist(t1, t2) {
                     var dx = t2.clientX - t1.clientX;
@@ -543,13 +565,14 @@
                 function onTouchStart(e) {
                     if (!opts.enableTouch) return;
                     if ($(e.target).closest('.zoom-toolbar').length) return;
+                    lastTouchTime = Date.now();
 
                     if (e.touches.length === 2) {
                         e.preventDefault();
                         activateLazyTouch();
                         isPinching = true;
                         isTouchDragging = false;
-                        lastTapTime = 0;
+                        singleTouchCandidate = false;
                         var t1 = e.touches[0], t2 = e.touches[1];
                         pinchStartDist = Math.max(1, getTouchDist(t1, t2));
                         pinchStartScale = state.scale;
@@ -560,22 +583,10 @@
                         $container.addClass('is-dragging');
                     } else if (e.touches.length === 1 && isActivated) {
                         var t = e.touches[0];
-                        var now = Date.now();
-                        var tapDist = Math.sqrt(Math.pow(t.clientX - lastTapX, 2) + Math.pow(t.clientY - lastTapY, 2));
-                        if (now - lastTapTime < 300 && tapDist < 25) {
-                            e.preventDefault();
-                            lastTapTime = 0;
-                            isTouchDragging = false;
-                            if (state.scale > 1.05) {
-                                resetZoom(true);
-                            } else {
-                                zoomAt(DOUBLE_ZOOM, t.clientX, t.clientY, true);
-                            }
-                            return;
-                        }
-                        lastTapTime = now;
-                        lastTapX = t.clientX;
-                        lastTapY = t.clientY;
+                        singleTouchCandidate = !!opts.enableSingleClickZoom;
+                        singleTouchMoved = false;
+                        singleTouchX = t.clientX;
+                        singleTouchY = t.clientY;
 
                         if (state.scale > 1.001) {
                             e.preventDefault();
@@ -593,6 +604,7 @@
                     if (!opts.enableTouch) return;
                     if (e.touches.length === 2 && isPinching) {
                         e.preventDefault();
+                        singleTouchCandidate = false;
                         var t1 = e.touches[0], t2 = e.touches[1];
                         var dist = getTouchDist(t1, t2);
                         var midX = (t1.clientX + t2.clientX) / 2;
@@ -614,20 +626,31 @@
                             state.ty = curPy - (startPy - pinchStartTy) * ratio;
                         }
                         applyTransform(false);
-                    } else if (e.touches.length === 1 && isTouchDragging && state.scale > 1.001) {
-                        e.preventDefault();
+                    } else if (e.touches.length === 1) {
                         var t = e.touches[0];
-                        state.tx = touchStartTx + (t.clientX - touchStartX);
-                        state.ty = touchStartTy + (t.clientY - touchStartY);
-                        applyTransform(false);
+                        if (singleTouchCandidate) {
+                            var moveDist = Math.sqrt(Math.pow(t.clientX - singleTouchX, 2) + Math.pow(t.clientY - singleTouchY, 2));
+                            if (moveDist > 8) {
+                                singleTouchMoved = true;
+                                singleTouchCandidate = false;
+                            }
+                        }
+                        if (isTouchDragging && state.scale > 1.001) {
+                            e.preventDefault();
+                            state.tx = touchStartTx + (t.clientX - touchStartX);
+                            state.ty = touchStartTy + (t.clientY - touchStartY);
+                            applyTransform(false);
+                        }
                     }
                 }
 
                 function onTouchEnd(e) {
                     if (!opts.enableTouch) return;
+                    lastTouchTime = Date.now();
                     if (isPinching && e.touches.length === 1 && state.scale > 1.001) {
                         // 兩指放開剩一指時平滑銜接為單指拖拉
                         isPinching = false;
+                        singleTouchCandidate = false;
                         isTouchDragging = true;
                         touchStartX = e.touches[0].clientX;
                         touchStartY = e.touches[0].clientY;
@@ -636,8 +659,13 @@
                     } else if (e.touches.length < 2) {
                         isPinching = false;
                         if (e.touches.length === 0) {
+                            var shouldSingleTapZoom = singleTouchCandidate && !singleTouchMoved && opts.enableSingleClickZoom;
+                            singleTouchCandidate = false;
                             isTouchDragging = false;
                             $container.removeClass('is-dragging');
+                            if (shouldSingleTapZoom) {
+                                cycleSingleZoom(singleTouchX, singleTouchY);
+                            }
                         }
                     }
                 }
@@ -651,7 +679,6 @@
                 if (opts.enableWheel) container.addEventListener('wheel', onWheel, { passive: false });
                 if (opts.enableMouseDrag) {
                     container.addEventListener('mousedown', onMouseDown);
-                    container.addEventListener('dblclick', onDblClick);
                     window.addEventListener('mousemove', onMouseMove);
                     window.addEventListener('mouseup', onMouseUp);
                 }
@@ -667,7 +694,6 @@
                     if (opts.enableWheel) container.removeEventListener('wheel', onWheel);
                     if (opts.enableMouseDrag) {
                         container.removeEventListener('mousedown', onMouseDown);
-                        container.removeEventListener('dblclick', onDblClick);
                         window.removeEventListener('mousemove', onMouseMove);
                         window.removeEventListener('mouseup', onMouseUp);
                     }
@@ -697,13 +723,17 @@
                 $bigPhoto.append($img);
 
                 if (isUrlImg || allZoom) {
-                    // urls 橫式圖 或 視窗 <= 1650px／觸控裝置之全部圖片：皆支援滾輪縮放、兩指縮放、單指拖拉及操作提示
+                    // urls 橫式圖（所有寬度）或視窗 <= 1650px／觸控裝置之全部圖片：皆支援單擊三段放大（250%->500%->還原）、滾輪縮放、兩指縮放、單指拖拉
+                    var hintText = mobileHint
+                        ? '單點放大 (250% / 500% / 還原) · 雙指縮放 · 單指拖拉'
+                        : '單擊放大 (250% / 500% / 還原) · 滾輪縮放 · 拖曳移動';
                     initBigPhotoZoom($bigPhoto, $img, {
                         enableWheel: true,
                         enableMouseDrag: true,
                         enableTouch: true,
+                        enableSingleClickZoom: true,
                         showUI: true,
-                        hintText: mobileHint ? '雙指縮放 · 單指拖拉 · 雙點還原' : '滾輪縮放 · 拖曳移動 · 雙擊還原'
+                        hintText: hintText
                     });
                 } else {
                     // 寬視窗 (> 1650px) 桌機直式圖：維持原本 extm 放大鏡，同時保留觸控筆電雙指縮放支援
@@ -714,6 +744,7 @@
                         enableWheel: false,
                         enableMouseDrag: false,
                         enableTouch: true,
+                        enableSingleClickZoom: false,
                         showUI: false,
                         touchOnlyLazyActivate: true
                     });
