@@ -365,46 +365,46 @@
                 var state = { scale: 1, tx: 0, ty: 0 };
                 var isActivated = !opts.touchOnlyLazyActivate;
 
-                var $hint = null;
-                var $controls = null;
+                var $stage = null;
+                var stageEl = container;
+                var $toolbar = null;
                 var $level = null;
-                var fadeTimer = null;
-
-                function fadeHint() {
-                    if ($hint) $hint.addClass('is-faded');
-                }
 
                 function mountUI(hintText) {
-                    if ($controls) return;
+                    if ($toolbar) return;
                     $container.addClass('zoom-active');
+                    $stage = $('<div class="zoom-stage"></div>');
                     $img.addClass('zoomable').attr('draggable', 'false');
+                    $stage.append($img);
 
-                    $hint = $('<div class="zoom-hint" aria-hidden="true"></div>').text(hintText);
-                    $controls = $(
-                        '<div class="zoom-controls">' +
-                            '<button type="button" class="zoom-out" aria-label="縮小">−</button>' +
-                            '<span class="zoom-level">100%</span>' +
-                            '<button type="button" class="zoom-in" aria-label="放大">+</button>' +
-                            '<button type="button" class="zoom-reset" aria-label="重置縮放">重置</button>' +
+                    $toolbar = $(
+                        '<div class="zoom-toolbar">' +
+                            '<span class="zoom-hint"></span>' +
+                            '<div class="zoom-controls">' +
+                                '<button type="button" class="zoom-out" aria-label="縮小">−</button>' +
+                                '<span class="zoom-level">100%</span>' +
+                                '<button type="button" class="zoom-in" aria-label="放大">+</button>' +
+                                '<button type="button" class="zoom-reset" aria-label="重置縮放">重置</button>' +
+                            '</div>' +
                         '</div>'
                     );
-                    $level = $controls.find('.zoom-level');
-                    $container.append($hint, $controls);
+                    $toolbar.find('.zoom-hint').text(hintText);
+                    $level = $toolbar.find('.zoom-level');
+                    $container.empty().append($stage, $toolbar);
+                    stageEl = $stage[0];
 
-                    fadeTimer = window.setTimeout(fadeHint, 3500);
-
-                    $controls.on('mousedown touchstart dblclick', function(e) {
+                    $toolbar.on('mousedown touchstart dblclick', function(e) {
                         e.stopPropagation();
                     });
-                    $controls.find('.zoom-in').on('click', function(e) {
+                    $toolbar.find('.zoom-in').on('click', function(e) {
                         e.stopPropagation();
                         zoomCenter(state.scale * 1.35, true);
                     });
-                    $controls.find('.zoom-out').on('click', function(e) {
+                    $toolbar.find('.zoom-out').on('click', function(e) {
                         e.stopPropagation();
                         zoomCenter(state.scale / 1.35, true);
                     });
-                    $controls.find('.zoom-reset').on('click', function(e) {
+                    $toolbar.find('.zoom-reset').on('click', function(e) {
                         e.stopPropagation();
                         resetZoom(true);
                     });
@@ -424,7 +424,7 @@
                 }
 
                 function clamp() {
-                    var rect = container.getBoundingClientRect();
+                    var rect = stageEl.getBoundingClientRect();
                     var baseW = img.offsetWidth;
                     var baseH = img.offsetHeight;
                     if (baseW > 0 && baseH > 0) {
@@ -450,7 +450,6 @@
                     state.tx = 0;
                     state.ty = 0;
                     applyTransform(animate);
-                    fadeHint();
                 }
 
                 function zoomAt(nextScale, clientX, clientY, animate) {
@@ -459,7 +458,7 @@
                         resetZoom(animate);
                         return;
                     }
-                    var rect = container.getBoundingClientRect();
+                    var rect = stageEl.getBoundingClientRect();
                     var px = clientX - rect.left - rect.width / 2;
                     var py = clientY - rect.top - rect.height / 2;
                     var ratio = nextScale / state.scale;
@@ -467,17 +466,17 @@
                     state.ty = py - (py - state.ty) * ratio;
                     state.scale = nextScale;
                     applyTransform(animate);
-                    fadeHint();
                 }
 
                 function zoomCenter(nextScale, animate) {
-                    var rect = container.getBoundingClientRect();
+                    var rect = stageEl.getBoundingClientRect();
                     zoomAt(nextScale, rect.left + rect.width / 2, rect.top + rect.height / 2, animate);
                 }
 
-                // 桌機滾輪縮放（僅 urls 項目）
+                // 桌機滾輪縮放
                 function onWheel(e) {
                     if (!opts.enableWheel) return;
+                    if ($(e.target).closest('.zoom-toolbar').length) return;
                     e.preventDefault();
                     var factor = e.ctrlKey
                         ? Math.exp(-e.deltaY * 0.01)
@@ -485,13 +484,13 @@
                     zoomAt(state.scale * factor, e.clientX, e.clientY, false);
                 }
 
-                // 桌機滑鼠拖曳與雙擊（僅 urls 項目）
+                // 桌機滑鼠拖曳與雙擊
                 var isMouseDragging = false;
                 var dragStartX = 0, dragStartY = 0, startTx = 0, startTy = 0;
 
                 function onMouseDown(e) {
                     if (!opts.enableMouseDrag || e.button !== 0) return;
-                    if ($(e.target).closest('.zoom-controls').length) return;
+                    if ($(e.target).closest('.zoom-toolbar').length) return;
                     if (state.scale <= 1.001) return;
                     e.preventDefault();
                     isMouseDragging = true;
@@ -500,7 +499,6 @@
                     startTx = state.tx;
                     startTy = state.ty;
                     $container.addClass('is-dragging');
-                    fadeHint();
                 }
 
                 function onMouseMove(e) {
@@ -518,7 +516,7 @@
 
                 function onDblClick(e) {
                     if (!opts.enableMouseDrag) return;
-                    if ($(e.target).closest('.zoom-controls').length) return;
+                    if ($(e.target).closest('.zoom-toolbar').length) return;
                     e.preventDefault();
                     if (state.scale > 1.05) {
                         resetZoom(true);
@@ -544,7 +542,7 @@
 
                 function onTouchStart(e) {
                     if (!opts.enableTouch) return;
-                    if ($(e.target).closest('.zoom-controls').length) return;
+                    if ($(e.target).closest('.zoom-toolbar').length) return;
 
                     if (e.touches.length === 2) {
                         e.preventDefault();
@@ -560,7 +558,6 @@
                         pinchStartTx = state.tx;
                         pinchStartTy = state.ty;
                         $container.addClass('is-dragging');
-                        fadeHint();
                     } else if (e.touches.length === 1 && isActivated) {
                         var t = e.touches[0];
                         var now = Date.now();
@@ -588,7 +585,6 @@
                             touchStartTx = state.tx;
                             touchStartTy = state.ty;
                             $container.addClass('is-dragging');
-                            fadeHint();
                         }
                     }
                 }
@@ -607,7 +603,7 @@
                             state.tx = 0;
                             state.ty = 0;
                         } else {
-                            var rect = container.getBoundingClientRect();
+                            var rect = stageEl.getBoundingClientRect();
                             var startPx = pinchStartMidX - rect.left - rect.width / 2;
                             var startPy = pinchStartMidY - rect.top - rect.height / 2;
                             var curPx = midX - rect.left - rect.width / 2;
@@ -668,7 +664,6 @@
                 window.addEventListener('resize', onResize);
 
                 currentZoomCleanup = function() {
-                    if (fadeTimer) window.clearTimeout(fadeTimer);
                     if (opts.enableWheel) container.removeEventListener('wheel', onWheel);
                     if (opts.enableMouseDrag) {
                         container.removeEventListener('mousedown', onMouseDown);
