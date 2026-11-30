@@ -716,13 +716,15 @@
                 var isUrlImg = urls.indexOf(filename) !== -1;
                 var allZoom = isAllZoomMode();
                 var mobileHint = isMobileHintMode();
-                currentRenderModeKey = (isUrlImg || allZoom ? 'zoom' : 'extm') + ':' + (mobileHint ? 'mobile' : 'desktop');
+                var useZoomMode = isUrlImg || allZoom;
+                currentRenderModeKey = (useZoomMode ? 'zoom' : 'extm') + ':' + (mobileHint ? 'mobile' : 'desktop');
 
-                var imgClass = 'img-fluid photo' + (isUrlImg ? ' big_pic' : '');
-                var $img = $('<img class="' + imgClass + '" src="./data/img/' + filename + '" alt="">');
+                var imgClass = 'img-fluid photo is-loading' + (isUrlImg ? ' big_pic' : '');
+                var $img = $('<img class="' + imgClass + '" alt="">');
+                var $loading = $('<div class="photo-loading" role="status" aria-live="polite"><div class="photo-spinner"></div><span>圖檔載入中...</span></div>');
                 $bigPhoto.append($img);
 
-                if (isUrlImg || allZoom) {
+                if (useZoomMode) {
                     // urls 橫式圖（所有寬度）或視窗 <= 1650px／觸控裝置之全部圖片：皆支援單擊三段放大（250%->500%->還原）、滾輪縮放、兩指縮放、單指拖拉
                     var hintText = mobileHint
                         ? '單點放大 (250% / 500% / 還原) · 雙指縮放 · 單指拖拉'
@@ -735,11 +737,10 @@
                         showUI: true,
                         hintText: hintText
                     });
+                    $bigPhoto.find('.zoom-stage').append($loading);
                 } else {
                     // 寬視窗 (> 1650px) 桌機直式圖：維持原本 extm 放大鏡，同時保留觸控筆電雙指縮放支援
-                    $img.extm({
-                        squareOverlay: true,
-                    });
+                    $bigPhoto.append($loading);
                     initBigPhotoZoom($bigPhoto, $img, {
                         enableWheel: false,
                         enableMouseDrag: false,
@@ -748,6 +749,33 @@
                         showUI: false,
                         touchOnlyLazyActivate: true
                     });
+                }
+
+                var finished = false;
+                function finishLoad() {
+                    if (finished) return;
+                    finished = true;
+                    if (currentPhotoFile !== filename || !$img[0].isConnected) return;
+                    $img.removeClass('is-loading');
+                    $loading.remove();
+                    if (!useZoomMode && !$bigPhoto.hasClass('zoom-active')) {
+                        $img.extm({
+                            squareOverlay: true,
+                        });
+                    }
+                }
+
+                function finishError() {
+                    if (finished) return;
+                    finished = true;
+                    if (currentPhotoFile !== filename || !$img[0].isConnected) return;
+                    $loading.html('<span>圖檔載入失敗</span>');
+                }
+
+                $img.one('load', finishLoad).one('error', finishError);
+                $img.attr('src', './data/img/' + filename);
+                if ($img[0].complete && $img[0].naturalWidth > 0) {
+                    finishLoad();
                 }
             }
 
