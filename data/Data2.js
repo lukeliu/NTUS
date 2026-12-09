@@ -172,6 +172,7 @@ var _Data = {
         "twdate": "民國83年2月1日",
         "passed": false,
         "link_title": ["總統府公告"],
+        "link_title_en": ["President's Office Announcement"],
         "links": ["https://www.president.gov.tw/Page/294/36595"],
         "subject": {
             "zh": "修正大學法。",
@@ -342,6 +343,7 @@ var _Data = {
         "twdate": "民國84年4月19日",
         "passed": false,
         "link_title": ["青春「證」明－國立臺灣大學不同年代學生證記述"],
+        "link_title_en": ["Youth 'Proof' - Different Eras of National Taiwan University Student ID Records"],
         "links": ["https://ntualumnibm.ntu.edu.tw/bm.bimonthly.article/detail/sn/261"],
         "subject": {
             "zh": "臺大進行學生證改版。",
@@ -360,6 +362,7 @@ var _Data = {
         "twdate": "民國84年5月15日~25日",
         "passed": true,
         "link_title": ["臺大藝術季"],
+        "link_title_en": ["NTU Art Season"],
         "links": ["https://www.facebook.com/NTUartfest/?locale=zh_TW"],
         "subject": {
             "zh": "臺大舉辦首屆「臺大藝術季」。",
@@ -495,6 +498,7 @@ var _Data = {
         "twdate": "民國85年10月18日",
         "passed": false,
         "link_title": ["陳正宏教授"],
+        "link_title_en": ["Professor Chen Cheng-Hong"],
         "links": ["http://web.gl.ntu.edu.tw/index.php/about-the-department/teacher/retired-professors/item/42-professor-cheng-hong-chen"],
         "icon": "list_pic7.png",
         "subject": {
@@ -549,6 +553,7 @@ var _Data = {
         "twdate": "民國86年3月",
         "passed": true,
         "link_title": ["臺大杜鵑花節"],
+        "link_title_en": ["NTU Azalea Festival"],
         "links": ["https://event.ntu.edu.tw/azalea/2026/index.html"],
         "subject": {
             "zh": "臺大舉辦首屆「臺大杜鵑花節」。",
@@ -596,6 +601,7 @@ var _Data = {
         "twdate": "民國86年6月24日",
         "passed": false,
         "link_title": ["《四六事件與臺灣大學》"],
+        "link_title_en": ["The April 6th Incident and National Taiwan University"],
         "links": ["https://press.ntu.edu.tw/tw/publish/show.php?act=book&refer=ntup_book01010&page=5&field=bdom"],
         "subject": {
             "zh": "臺大「四六事件資料蒐集小組」提出總結報告。",
@@ -614,6 +620,7 @@ var _Data = {
         "twdate": "民國86年7月7日",
         "passed": false,
         "link_title": ["校長開講－系所評鑑"],
+        "link_title_en": ["President's Talk: Department Evaluation"],
         "links": ["https://ntualumnibm.ntu.edu.tw/bm.bimonthly.article/detail/sn/1470"],
         "subject": {
             "zh": "臺大進行教學研究單位評鑑。",
@@ -668,6 +675,11 @@ var _Data = {
             "臺大醫學院舊館",
             "臺大行政大樓、舊總圖、文學院"
         ],
+        "link_title_en": [
+            "Old NTU Hospital Building",
+            "Old NTU College of Medicine Building",
+            "NTU Administrative Building, Old Main Library, and College of Liberal Arts"
+        ],
         "links": [
             "https://nchdb.boch.gov.tw/assets/advanceSearch/monument/20211110000001",
             "https://nchdb.boch.gov.tw/assets/advanceSearch/monument/19980325000002",
@@ -709,6 +721,10 @@ var _Data = {
             "臺大校門",
             "臺大法學院"
         ],
+        "link_title_en": [
+            "NTU Main Gate",
+            "NTU College of Law"
+        ],
         "links": [
             "https://nchdb.boch.gov.tw/assets/advanceSearch/monument/19980504000012",
             "https://nchdb.boch.gov.tw/assets/advanceSearch/monument/20190429000001"
@@ -731,6 +747,9 @@ var _Data = {
         "passed": true,
         "link_title": [
             "尊賢館捐建紀要"
+        ],
+        "link_title_en": [
+            "Record of the Tsun-Hsien Hall Donation and Construction"
         ],
         "links": [
             "https://sec.ntu.edu.tw/epaper/article.asp?num=688&sn=3461"
@@ -783,6 +802,10 @@ var _Data = {
         "link_title": [
             "華視新聞網",
             "國立臺灣大學圖書館"
+        ],
+        "link_title_en": [
+            "CTS News",
+            "National Taiwan University Library"
         ],
         "links": [
             "https://news.cts.com.tw/cts/general/199811/199811140021570.html",
@@ -854,6 +877,7 @@ var _Data = {
         "twdate": "民國88年6月30日",
         "passed": true,
         "link_title": ["談收回八一七醫院校地"],
+        "link_title_en": ["On Reclaiming the 817 Hospital Campus Land"],
         "links": ["https://ntualumnibm.ntu.edu.tw/bm.bimonthly.article/detail/sn/1531"],
         "subject": {
             "zh": "臺大發起捍衛校地守夜活動。",
@@ -871,6 +895,10 @@ var _Data = {
         "link_title": [
             "社會科學院",
             "法律學院"
+        ],
+        "link_title_en": [
+            "College of Social Sciences",
+            "College of Law"
         ],
         "links": [
             "https://coss.ntu.edu.tw",
@@ -894,6 +922,10 @@ var _Data = {
             "初版(序) ",
             "NTU統計年報1999-2025"
         ],
+        "link_title_en": [
+            "First Edition (Preface)",
+            "NTU Annual Statistical Report 1999–2025"
+        ],
         "links": [
             "https://annualstatistics.cc.ntu.edu.tw/",
             "https://annualstatistics.cc.ntu.edu.tw/"
@@ -912,6 +944,7 @@ var _Data = {
         "twdate": "民國88年9月23日",
         "passed": false,
         "link_title": ["臺大校訊"],
+        "link_title_en": ["NTU Newsletter"],
         "links": ["https://sec.ntu.edu.tw/epaper/article.asp?num=615&sn=1987"],
         "subject": {
             "zh": "臺大號召同仁捐獻三日以上所得救助921地震災民。",
@@ -932,6 +965,10 @@ var _Data = {
         "link_title": [
             "舟山路公告實施廢止紀要",
             "舟山路的發展和演變"
+        ],
+        "link_title_en": [
+            "Record of the Announcement of Zhoushan Road Closure",
+            "Development and Evolution of Zhoushan Road"
         ],
         "links": [
             "https://sec.ntu.edu.tw/epaper/article.asp?num=566&sn=914",
@@ -1042,6 +1079,7 @@ var _Data = {
         "twdate": "民國89年12月12日",
         "passed": false,
         "link_title": ["環境保護暨職業安全衛生中心"],
+        "link_title_en": ["Environmental Protection and Occupational Safety and Health Center"],
         "links": ["https://esh.ntu.edu.tw/#/"],
         "subject": {
             "zh": "教育部核定「臺大環境保護暨職業<br>安全衛生中心設置辦法」。",
@@ -1108,6 +1146,12 @@ var _Data = {
             "致詞全文",
             "臺大校訊"
         ],
+        "link_title_en": [
+            "Citation for Conferral",
+            "Video Link",
+            "Full Speech",
+            "NTU Newsletter"
+        ],
         "links": [
             "https://event.ntu.edu.tw/honorarydoctorates/hd9001.html",
             "https://news.cts.com.tw/cts/general/200111/200111150071657.html",
@@ -1133,6 +1177,10 @@ var _Data = {
         "link_title": [
             "生物資源暨農學院",
             "生命科學院"
+        ],
+        "link_title_en": [
+            "College of Bioresources and Agriculture",
+            "College of Life Science"
         ],
         "links": [
             "https://www.bioagri.ntu.edu.tw",
@@ -1236,7 +1284,7 @@ var _Data = {
         "icon": "list_pic20.png",
         "subject": {
             "zh": "臺大「大學廣場」完工。",
-            "en": "NTU’s \"University Plaza\" has been completed."
+            "en": "NTU's \"University Plaza\" has been completed."
         },
         "summary": {
             "zh": "本校校門口廣場改善完工並命名為「大學廣場」。",
@@ -1270,6 +1318,10 @@ var _Data = {
             "臺灣大學校史館",
             "臺大校史館粉絲專頁"
         ],
+        "link_title_en": [
+            "NTU Gallery of University History",
+            "NTU Gallery of University History Facebook Page"
+        ],
         "links": [
             "https://historygallery.ntu.edu.tw/index.html",
             "https://www.facebook.com/NTU.Musms.HistGall/?locale=zh_TW"
@@ -1289,6 +1341,7 @@ var _Data = {
         "twdate": "民國94年6月22日",
         "passed": true,
         "link_title": ["臺灣大學校史館書籍"],
+        "link_title_en": ["NTU Gallery of University History Publications"],
         "links": ["https://press.ntu.edu.tw/tw/publish/show.php?act=book&refer=ntup_book00013&page=3&field=bser"],
         "subject": {
             "zh": "臺大出版《國立臺灣大學校史稿：1928～2004》。",

@@ -431,7 +431,6 @@ h6,
     box-shadow: 0 0 15px 5px rgb(0 0 0 / 35%);
     margin: 0 auto 15px;
     border-radius: 25px;
-    overflow: hidden;
 }
 
 .nav-menu>ul>li {
@@ -440,7 +439,7 @@ h6,
     color: #FFF;
     margin: 0 auto;
     vertical-align: bottom;
-    width: 25%;
+    width: 24.55%;
     font-size: 0;
 }
 
@@ -455,6 +454,11 @@ h6,
     transform: translateY(-50%);
 }
 
+.nav-menu>ul>li:nth-child(4):after,
+.nav-menu>ul>li:last-child:after {
+    display: none;
+}
+
 #header .nav-menu .stitle {
     font-size: 16px;
     font-weight: normal;
@@ -467,6 +471,14 @@ h6,
     line-height: 25px;
     transition: all .3s ease;
     white-space: wrap;
+}
+
+#header .nav-menu li.lang .stitle {
+    margin: 20px auto -20px;
+}
+
+#header .nav-menu li.white.lang .stitle {
+    color: #fff;
 }
 
 .dropdown-menu.bg-black a.dropdown-item:hover {
@@ -490,6 +502,14 @@ h6,
     transition: all 0.3s ease;
 }
 
+.nav-menu li:first-child a {
+    border-radius: 25px 0 0 25px;
+}
+
+.nav-menu li:nth-child(4) a {
+    border-radius: 0 25px 25px 0;
+}
+
 .nav-menu a:hover,
 .nav-menu .active>a {
     width: 102%;
@@ -500,10 +520,74 @@ h6,
     text-decoration: none;
 }
 
+.nav-menu li:first-child a:hover,
+.nav-menu li.active:first-child>a {
+    border-radius: 25px 0 0 25px;
+}
+
+.nav-menu li:nth-child(4) a:hover,
+.nav-menu  li.active:nth-child(4)>a {
+    border-radius: 0 25px 25px 0;
+}
+
+.home .nav-menu li.lang {
+    position: absolute;
+    top: 137px;
+    right: 0;
+}
+
+.home .nav-menu li.lang a {
+    height: 50px;
+}
+
+.nav-menu li.lang a:hover {
+    border-radius: 0;
+    background: transparent
+}
+
 #header .nav-menu a:hover .stitle,
 #header .nav-menu .active>a .stitle,
 #header .nav-menu li:hover>a .stitle {
     color: #fff;
+    transition: ease all 0.3s;
+}
+
+.home #header .nav-menu li.lang .stitle {
+    text-align: right;
+}
+
+#header .nav-menu li.lang .stitle .lang-word {
+    position: relative;
+    display: inline-block;
+}
+
+#header .nav-menu li.lang .stitle .lang-word::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: calc(100% - 2px);
+    height: 5px;
+    background-color: #944f00;
+    transform: scaleX(0) translateX(-700%);
+    transform-origin: left center;
+    transition: transform 0.35s ease;
+}
+
+#header .nav-menu li.lang.white .stitle .lang-word::after {
+    background-color: #ffd34e;
+}
+
+#header .nav-menu li.lang:hover>a .stitle {
+    color: #944f00;
+}
+
+#header .nav-menu li.lang.white:hover>a .stitle {
+    color: #ffd34e;
+}
+
+#header .nav-menu li.lang:hover>a .stitle .lang-word::after {
+    transform: scaleX(1) translateX(0);
 }
 
 .nav-menu .drop-down ul {
@@ -1195,6 +1279,11 @@ section {
     text-align: center;
 }
 
+.en .about .aboutinfo .list_info p {
+    white-space: wrap;
+    line-height: 1.6em;
+}
+
 .about .aboutinfo .list_info .info {
     width: 100%;
     margin-bottom: 30px;
@@ -1205,6 +1294,10 @@ section {
     margin: 0;
     padding: 0;
     text-align: left;
+}
+
+.en .about .aboutinfo .list_info .info p {
+    min-height: 135px;
 }
 
 h2.tips {
@@ -1248,6 +1341,11 @@ h2.tips .stitle {
     margin: 0 0 30px;
 }
 
+.en .about .aboutinfo p {
+    font-size: 14px;
+    line-height: 1.2em;
+}
+
 .link_more {
     text-decoration: none;
     position: relative;
@@ -1277,8 +1375,9 @@ h2.tips .stitle {
     max-width: 1920px;
     padding: 10px 15vw;
     margin: 0 auto;
-    background: url(../../images/bg_intro4.jpg) 0 0 repeat-y;
     overflow: hidden;
+    border-top: 1px solid #fff;
+    border-bottom: 1px solid #fff;
 }
 
 .schoolist .tips {
@@ -1902,18 +2001,41 @@ section.about {
 }
 
 #history1 .h_link .eng {
-    font-size: 14px;
-    font-weight: 300;
+    font-size: 17px;
+    font-weight: 400;
     width: 520px;
     max-width: 100%;
     display: none;
     line-height: 1.5em;
 }
 
+.en #history1 .h_link .cht {
+    display: none;
+}
+
+.en #history1 .h_link .eng {
+    display: inline-block;
+}
+
 #history1 .h_link .time {
     font-size: 22px;
     font-weight: 500;
     color: #8E6E3A;
+}
+
+#history1 .h_link .time_ce {
+    font-size: 22px;
+    font-weight: 500;
+    color: #8E6E3A;
+    display: none;
+}
+
+.en #history1 .h_link .time {
+    display: none;
+}
+
+.en #history1 .h_link .time_ce {
+    display: inline-block;
 }
 
 #history1 .h_link.haslink .time {
@@ -2000,6 +2122,11 @@ section.about {
     font-weight: bold;
     white-space: nowrap;
     width: fit-content;
+}
+
+.en #history1 .h_link .links {
+    font-size: 16px;
+    white-space: wrap;
 }
 
 #history1 .h_link .links:before {
@@ -2498,6 +2625,11 @@ section.about {
     top: 12007px;
 }
 
+.en #history1 .h_link[data-index="77"] {
+    left: 680px;
+    top: 12054px;
+}
+
 #history1 .h_link[data-index="78"] {
     left: 680px;
     top: 12508px;
@@ -2650,9 +2782,15 @@ section.about {
     top: 6515px;
     mix-blend-mode: normal;
 }
+.en #h_pic .h_pic[index="10"] {
+    top: 6950px;
+}
 #h_pic .h_pic[index="11"] {
     left: 1066px;
     top: 7376px;
+}
+.en #h_pic .h_pic[index="11"] {
+    top: 7446px;
 }
 #h_pic .h_pic[index="12"] {
     left: 570px;
@@ -4048,6 +4186,10 @@ section.about {
     transform: scale(1.3);
     padding: 50px 0 0;
 }
+.en .series-badge {
+    transform: scale(1.1);
+    padding: 0;
+}
 
 .info-ep {
     color: #5B6D7F;
@@ -4062,6 +4204,10 @@ section.about {
     font-weight: 500;
     color: #5B6D7F;
     margin-bottom: 16px;
+}
+
+.en .info-title {
+    font-size: 14px;
 }
 
 /* 全畫面切換按鈕 */
@@ -4343,6 +4489,10 @@ section.about {
     margin-bottom: 28px;
 }
 
+.en .about-president .bio-row {
+    flex-direction: column;
+}
+
 .about-president .bio-row:last-child {
     margin-bottom: 0;
 }
@@ -4361,6 +4511,10 @@ section.about {
     width: 4.3em;
     text-align: justify;
     text-align-last: justify;
+}
+
+.en .about-president .bio-label {
+    width: 100%;
 }
 
 .about-president .bio-colon {
@@ -4453,5 +4607,542 @@ section.about {
         width: auto;
         text-align: left;
         text-align-last: left;
+    }
+}
+
+/* ================= 首頁改版 (index.html) ================= */
+.home #header {
+    background: url(../../images/bg_header.jpg) 50% 0 no-repeat;
+    background-size: cover;
+    height: 560px;
+}
+
+.home .homelink {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 520px;
+    max-width: 85%;
+    height: 32%;
+    top: 24%;
+}
+
+.home #header h1.title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 61%;
+    width: 90%;
+    max-width: 780px;
+    margin: 0;
+    text-align: center;
+    font-size: 28px;
+    line-height: 1.45em;
+    white-space: normal;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.78);
+}
+
+.home #header h1.title .stitle {
+    font-size: 55%;
+    line-height: 1.45em;
+    margin-top: 4px;
+}
+
+/* 特展簡介區塊 */
+.home-intro {
+    width: 100%;
+    max-width: 2048px;
+    background: #f5f5f5 url(../../images/bg_about4.jpg) center top no-repeat;
+    background-size: cover;
+    padding: 160px 24px 96px;
+}
+
+.home-intro-inner {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.home-section-title {
+    color: #1e1815;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    margin: 0 0 36px;
+}
+
+.home-section-title a {
+    color: #1e1815;
+    transition: color 0.25s ease;
+}
+
+.home-section-title a:hover {
+    color: #19566c;
+}
+
+.home-intro-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 56px;
+}
+
+.home-intro-text {
+    flex: 1 1 52%;
+    color: #4d4d4d;
+    font-size: 17px;
+    line-height: 2em;
+    letter-spacing: 0.05em;
+    text-align: justify;
+}
+
+.home-intro-text p {
+    margin: 0 0 24px;
+}
+
+.home-intro-more-wrap {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.home-more-btn {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ffffff 0%, #e4e4e4 100%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    color: #333;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+
+.home-more-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+    color: #19566c;
+}
+
+.home-intro-gallery {
+    flex: 0 0 46%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: stretch;
+}
+
+.home-intro-gallery .gallery-col-left img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    box-shadow: 0 10px 10px -5px rgb(0 0 0 / 35%);
+}
+
+.home-intro-gallery .gallery-col-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.home-intro-gallery .gallery-col-right img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    box-shadow: 0 10px 10px -5px rgb(0 0 0 / 35%);
+}
+
+/* 歷史河流區塊 */
+.home-river {
+    width: 100%;
+    max-width: 2048px;
+    background: #ede2c7 url(../../images/bg_home_river.jpg) center center no-repeat;
+    background-size: cover;
+    padding: 56px 24px 0;
+    overflow: hidden;
+}
+
+.home-river-inner {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-end;
+    gap: 0;
+}
+
+.home-river-map {
+    flex: 1 1 58%;
+    padding-bottom: 32px;
+}
+
+.home-river-map a {
+    display: block;
+}
+
+.home-river-map img {
+    width: 100%;
+    height: auto;
+    display: block;
+    mix-blend-mode: multiply;
+    transition: transform 0.35s ease;
+}
+
+.home-river-map a:hover img {
+    transform: scale(1.02);
+}
+
+.home-river-content {
+    flex: 1 1 42%;
+    padding-top: 20px;
+}
+
+.home-river-content .home-section-title {
+    margin-bottom: 24px;
+}
+
+.home-river-content p {
+    color: #4d4d4d;
+    font-size: 17px;
+    line-height: 2em;
+    letter-spacing: 0.05em;
+    text-align: justify;
+    margin: 0 0 24px;
+}
+
+.home-river-deer {
+    line-height: 0;
+    padding-left: 12px;
+}
+
+.home-river-deer img {
+    width: 190px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.home-river-deer a:hover img {
+    transform: translateY(-4px);
+}
+
+/* 在轉捩點上 + 博物館群深色區塊 */
+.home-dark-wrap {
+    width: 100%;
+    max-width: 2048px;
+    background: #233742 url(../../images/bg_about.jpg) center top no-repeat;
+    background-size: cover;
+    overflow: hidden;
+}
+
+.home-bookbar {
+    padding: 96px 24px 72px;
+}
+
+.home-bookbar-inner {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 56px;
+}
+
+.home-book-img {
+    flex: 0 1 520px;
+}
+
+.home-book-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.35s ease;
+}
+
+.home-book-img a:hover img {
+    transform: scale(1.02);
+}
+
+.home-book-info {
+    flex: 0 1 400px;
+    text-align: right;
+}
+
+.home-book-link {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    color: #fff;
+}
+
+.home-book-link:hover {
+    color: #fff;
+}
+
+.home-book-title1 {
+    max-width: 340px;
+    height: auto;
+}
+
+.home-book-slogn {
+    font-size: 24px;
+    padding: 14px 0 18px;
+    line-height: 1.3em;
+    width: 100%;
+    color: #fff;
+}
+
+.home-book-slogn hr {
+    width: 100%;
+    margin: 16px 0 12px auto;
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.home-book-slogn .stitle {
+    display: block;
+    font-size: 17px;
+    line-height: 1.55em;
+    font-weight: normal;
+    color: #e8eef2;
+}
+
+.home-book-title2 {
+    max-width: 280px;
+    height: auto;
+}
+
+.home-dark-divider {
+    width: calc(100% - 48px);
+    max-width: 1120px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.home .schoolist {
+    background: transparent;
+    max-width: 1180px;
+    padding: 20px 48px 48px;
+    margin: 0 auto;
+}
+
+.home .schoolist .responsive {
+    padding: 0 56px;
+}
+
+.home .schoolist .responsive img {
+    max-width: 170px;
+    padding: 28px 18px;
+    margin: 0 auto;
+}
+
+.home .schoolist .responsive .slick-prev,
+.home .schoolist .responsive .slick-next {
+    width: 48px;
+    height: 48px;
+}
+
+.home .schoolist .responsive .slick-prev {
+    left: 4px;
+}
+
+.home .schoolist .responsive .slick-next {
+    right: 4px;
+}
+
+.home .schoolist .responsive .slick-prev:hover {
+    left: 0;
+}
+
+.home .schoolist .responsive .slick-next:hover {
+    right: 0;
+}
+
+.home .schoolist .responsive .slick-prev img,
+.home .schoolist .responsive .slick-next img {
+    width: 22px;
+    height: auto;
+    padding: 0;
+}
+
+@media (max-width: 1600px) {
+    .home #header {
+        height: 40vw;
+        min-height: 440px;
+    }
+    .home #header h1.title {
+        margin: 0;
+        top: 60%;
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .home #header {
+        height: 44vw;
+        min-height: 400px;
+    }
+    .home #header h1.title {
+        margin: 0;
+        top: 60%;
+        font-size: 22px;
+        width: 90%;
+    }
+    .home-intro {
+        padding: 130px 24px 72px;
+    }
+    .home-intro-grid,
+    .home-river-inner,
+    .home-bookbar-inner {
+        gap: 36px;
+    }
+}
+
+@media (max-width: 992px) {
+    .home #header {
+        height: 48vw;
+        min-height: 340px;
+    }
+    .home #header h1.title {
+        margin: 0;
+        top: 61%;
+        font-size: 20px;
+        width: 90%;
+    }
+    .home-intro {
+        padding: 64px 20px 64px;
+    }
+    .home-section-title {
+        font-size: 28px;
+        margin-bottom: 28px;
+    }
+    .home-intro-grid {
+        flex-direction: column;
+    }
+    .home-intro-gallery {
+        width: 100%;
+        flex: none;
+    }
+    .home-river {
+        padding: 48px 20px 0;
+    }
+    .home-river-inner {
+        flex-direction: column;
+        align-items: center;
+    }
+    .home-river-map {
+        width: 100%;
+        padding-bottom: 0;
+    }
+    .home-river-content {
+        width: 100%;
+        padding-top: 0;
+    }
+    .home-river-deer {
+        display: flex;
+        justify-content: center;
+        padding-left: 0;
+    }
+    .home-bookbar {
+        padding: 64px 20px 48px;
+    }
+    .home-bookbar-inner {
+        flex-direction: column;
+        gap: 32px;
+    }
+    .home-book-img {
+        flex: none;
+        width: 100%;
+        max-width: 440px;
+    }
+    .home-book-info {
+        flex: none;
+        width: 100%;
+        max-width: 440px;
+        text-align: center;
+    }
+    .home-book-link {
+        align-items: center;
+    }
+    .home-book-slogn hr {
+        margin: 14px auto 12px;
+    }
+    .home .schoolist {
+        padding: 16px 24px 36px;
+    }
+}
+
+@media (max-width: 768px) {
+    .home #header {
+        height: 56vw;
+        min-height: 290px;
+        background-position: 50% 0;
+    }
+    .home #header h1.title {
+        margin: 0;
+        top: 60%;
+        font-size: 17px;
+        width: 92%;
+    }
+    .home .schoolist {
+        padding: 12px 12px 28px;
+    }
+    .home .schoolist .responsive {
+        padding: 0 36px;
+    }
+}
+
+@media (max-width: 580px) {
+    .home #header {
+        height: 64vw;
+        min-height: 250px;
+    }
+    .home #header h1.title {
+        margin: 0;
+        top: 60%;
+        font-size: 14px;
+        line-height: 1.38em;
+        width: 94%;
+    }
+    .home-intro {
+        padding: 44px 16px 48px;
+    }
+    .home-section-title {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+    .home-intro-text,
+    .home-river-content p {
+        font-size: 16px;
+        line-height: 1.85em;
+    }
+    .home-intro-gallery {
+        gap: 10px;
+    }
+    .home-intro-gallery .gallery-col-right {
+        gap: 10px;
+    }
+    .home-river-deer img {
+        width: 150px;
+    }
+    .home-book-title1 {
+        max-width: 240px;
+    }
+    .home-book-title2 {
+        max-width: 210px;
+    }
+    .home-book-slogn {
+        font-size: 19px;
+    }
+    .home-book-slogn .stitle {
+        font-size: 15px;
     }
 }
