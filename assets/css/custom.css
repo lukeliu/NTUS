@@ -4251,10 +4251,6 @@ section.about {
 }
 
 @media (max-width: 768px) {
-    body {
-        padding: 16px 12px;
-    }
-
     .video-wrapper,
     .info-card {
         border-radius: 12px;
