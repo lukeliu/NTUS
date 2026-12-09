@@ -4288,3 +4288,174 @@ section.about {
         min-width: 135px;
     }
 }
+
+/* ================= 關於校長頁面 (about01.html) ================= */
+.about-president {
+    width: 100%;
+    max-width: 2048px;
+    background: #f5f5f5 url(../../images/bg_about4.jpg) center top no-repeat;
+    background-size: cover;
+    padding: 170px 15px 0;
+    overflow: hidden;
+}
+
+.about-president .president-inner {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.about-president .president-title {
+    color: #1e1815;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    margin: 0 0 48px;
+}
+
+.about-president .president-profile {
+    display: flex;
+    align-items: flex-start;
+    gap: 72px;
+}
+
+.about-president .president-portrait {
+    flex: 0 0 360px;
+    max-width: 360px;
+}
+
+.about-president .president-portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.about-president .president-bio {
+    flex: 1 1 auto;
+    margin: 0;
+    color: #4d4d4d;
+    font-size: 18px;
+    line-height: 2em;
+    letter-spacing: 0.05em;
+}
+
+.about-president .bio-row {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 28px;
+}
+
+.about-president .bio-row:last-child {
+    margin-bottom: 0;
+}
+
+.about-president .bio-row dt {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: baseline;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+}
+
+.about-president .bio-label {
+    display: inline-block;
+    width: 4.3em;
+    text-align: justify;
+    text-align-last: justify;
+}
+
+.about-president .bio-colon {
+    margin-right: 0.25em;
+}
+
+.about-president .bio-row dd {
+    flex: 1 1 auto;
+    margin: 0;
+    text-align: justify;
+}
+
+.about-president .president-banner {
+    width: 100%;
+    max-width: 1320px;
+    margin: 16px auto 0;
+    text-align: center;
+    line-height: 0;
+}
+
+.about-president .president-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+@media (max-width: 1200px) {
+    .about-president {
+        padding-top: 130px;
+    }
+    .about-president .president-profile {
+        gap: 44px;
+    }
+    .about-president .president-portrait {
+        flex: 0 0 310px;
+        max-width: 310px;
+    }
+}
+
+@media (max-width: 992px) {
+    .about-president {
+        padding-top: 60px;
+    }
+    .about-president .president-title {
+        font-size: 28px;
+        margin-bottom: 32px;
+    }
+    .about-president .president-profile {
+        flex-direction: column;
+        align-items: center;
+        gap: 36px;
+    }
+    .about-president .president-portrait {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 340px;
+    }
+    .about-president .president-banner {
+        margin-top: 32px;
+    }
+}
+
+@media (max-width: 580px) {
+    .about-president {
+        padding: 40px 10px 0;
+    }
+    .about-president .president-inner {
+        padding: 0 10px;
+    }
+    .about-president .president-title {
+        font-size: 24px;
+        margin-bottom: 24px;
+    }
+    .about-president .president-portrait {
+        max-width: 260px;
+    }
+    .about-president .president-bio {
+        font-size: 16px;
+        line-height: 1.85em;
+    }
+    .about-president .bio-row {
+        flex-direction: column;
+        margin-bottom: 20px;
+    }
+    .about-president .bio-row dt {
+        margin-bottom: 4px;
+    }
+    .about-president .bio-label {
+        width: auto;
+        text-align: left;
+        text-align-last: left;
+    }
+}
