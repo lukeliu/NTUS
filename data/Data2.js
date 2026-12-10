@@ -1165,7 +1165,7 @@ var _Data = {
         },
         "summary": {
             "zh": "辜振甫先生於本校校慶典禮上，獲頒本校創校以來首座「名譽博士學位」。此榮銜不僅表彰辜振甫先生對國家、社會及臺大母校的長年卓越貢獻，更彰顯其堪為臺大人典範的崇高精神。",
-            "en": "During the university’s anniversary ceremony, Mr. Koo Chen-fu was awarded the first Honorary Doctorate conferred since the university’s founding. This honor not only recognizes Mr. Koo’s long-standing and outstanding contributions to the nation, society, and his alma mater, National Taiwan University (NTU), but also highlights his noble spirit—serving as an exemplary model for all members of the NTU community."
+            "en": "During the university's anniversary ceremony, Mr. Koo Chen-fu was awarded the first Honorary Doctorate conferred since the university's founding. This honor not only recognizes Mr. Koo's long-standing and outstanding contributions to the nation, society, and his alma mater, National Taiwan University (NTU), but also highlights his noble spirit—serving as an exemplary model for all members of the NTU community."
         }
     },
     "69": {
@@ -1349,7 +1349,7 @@ var _Data = {
         },
         "summary": {
             "zh": "本校出版中心6月出版的《國立臺灣大學校史稿：1928～2004》，是由項潔主編、丁亮等撰述，全書共分為十大專篇，全面梳理臺大從1928年日治時期「臺北帝國大學」創校至2004年間的發展脈絡。但因受限於體例和資料，略於前而詳於後；另因修纂時間稍嫌匆促，內容或有缺謬之處，唯有留待日後補正，這也是本書以「校史稿」為名之由。",
-            "en": "Published in June by the NTU Press, <i>Draft History of National Taiwan University: 1928–2004</i>—edited by Hsiang Chieh and authored by Ding Liang and others—is organized into ten thematic sections. It provides a comprehensive overview of the university’s development, spanning from its founding in 1928 as \"Taihoku Imperial University\" (during the period of Japanese rule) through 2004. However, due to constraints regarding the chosen format and available source materials, the coverage is less detailed for the earlier periods and more extensive for the later years. Furthermore, given the somewhat rushed timeline for compilation, the text may contain omissions or errors; these will need to be addressed and corrected in the future—which is precisely why the work is titled a \"Draft History.\""
+            "en": "Published in June by the NTU Press, <i>Draft History of National Taiwan University: 1928–2004</i>—edited by Hsiang Chieh and authored by Ding Liang and others—is organized into ten thematic sections. It provides a comprehensive overview of the university's development, spanning from its founding in 1928 as \"Taihoku Imperial University\" (during the period of Japanese rule) through 2004. However, due to constraints regarding the chosen format and available source materials, the coverage is less detailed for the earlier periods and more extensive for the later years. Furthermore, given the somewhat rushed timeline for compilation, the text may contain omissions or errors; these will need to be addressed and corrected in the future—which is precisely why the work is titled a \"Draft History.\""
         }
     },
     "79": {
