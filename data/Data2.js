@@ -924,7 +924,7 @@ var _Data = {
             "NTU Annual Statistical Report 1999–2025"
         ],
         "links": [
-            "https://annualstatistics.cc.ntu.edu.tw/",
+            "https://ntuacc.cc.ntu.edu.tw/acchome/statis1998/preface.htm/",
             "https://annualstatistics.cc.ntu.edu.tw/"
         ],
         "subject": {
