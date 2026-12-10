@@ -87,7 +87,7 @@ var _Data = {
         "passed": true,
         "subject": {
             "zh": "臺大夜間部自82學年度起單獨招生。(無內文)",
-            "en": "NTU's Evening Division Began Admissions Separately Starting from the 82 Academic Year."
+            "en": "NTU's Evening Division Began Admissions Separately Starting from the 82 Academic Year.(no text)"
         },
         "summary": {
             "zh": "本校夜間部自82學年度起單獨招生，設有中文、外文、歷史、法律及商學等五學系。",
@@ -101,8 +101,8 @@ var _Data = {
         "links": ["https://coph.ntu.edu.tw/"],
         "icon": "list_pic2.png",
         "subject": {
-            "zh": "臺大成立公共衛生學院，設有一系二所二中心，為本校第8個學院，是國內第1所公共衛生學院。",
-            "en": "NTU established the College of Public Health, with one department, two institutes, and two centers, making it the 8th college of the university and the first public health college in the country."
+            "zh": "臺大成立公共衛生學院，設有一系二所二中心，為本校第8個學院，是國內第1所公共衛生學院。(無內文)",
+            "en": "NTU established the College of Public Health, with one department, two institutes, and two centers, making it the 8th college of the university and the first public health college in the country.(no text)"
         }
     },
     "08": {
@@ -143,7 +143,7 @@ var _Data = {
         "passed": true,
         "subject": {
             "zh": "臺大成立「臺大哲學系事件調查小組」。(無內文)",
-            "en": "NTU Established the 'NTU Philosophy Department Incident Investigation Team'."
+            "en": "NTU Established the 'NTU Philosophy Department Incident Investigation Team'.(no text)"
         },
         "summary": {
             "zh": "經本校校務會議決議，成立「臺大哲學系事件調查小組」，由楊維哲教授擔任召集人，首次勇敢面對並著手調查這段發生於1970年代政治介入校園、整肅自由派學者的歷史悲劇。",
@@ -224,7 +224,7 @@ var _Data = {
         "passed": true,
         "subject": {
             "zh": "臺大完成公館校地民宅的拆遷。(無內文)",
-            "en": "NTU has completed the demolition of civilian houses on its Gongguan campus."
+            "en": "NTU has completed the demolition of civilian houses on its Gongguan campus.(no text)"
         }
     },
     "16": {
@@ -249,7 +249,7 @@ var _Data = {
         "passed": true,
         "subject": {
             "zh": "臺大夜間部招生回歸夜大聯招。(無內文)",
-            "en": "NTU's evening division admissions returned to the joint evening university entrance examination."
+            "en": "NTU's evening division admissions returned to the joint evening university entrance examination.(no text)"
         },
         "summary": {
             "zh": "本校夜間部招生回歸夜大聯招，各學系大一共同科目之國文及英文領域由學生依興趣選課。",
@@ -281,8 +281,8 @@ var _Data = {
         "links": ["https://cpo.ntu.edu.tw/Default.html"],
         "icon": "list_pic5.png",
         "subject": {
-            "zh": "臺大成立校園規劃小組。",
-            "en": "National Taiwan University established a campus planning committee."
+            "zh": "臺大成立校園規劃小組。(無內文)",
+            "en": "National Taiwan University established a campus planning committee.(no text)"
         },
         "summary": {
             "zh": "本校為統籌校園空間與環境的長期發展，成立校園規劃小組，由黃世孟教授為召集人。",
@@ -365,8 +365,8 @@ var _Data = {
         "link_title_en": ["NTU Art Season"],
         "links": ["https://www.facebook.com/NTUartfest/?locale=zh_TW"],
         "subject": {
-            "zh": "臺大舉辦首屆「臺大藝術季」。",
-            "en": "National Taiwan University hosts its first 'NTU Art Season' event."
+            "zh": "臺大舉辦首屆「臺大藝術季」。(無內文)",
+            "en": "National Taiwan University hosts its first 'NTU Art Season' event.(no text)"
         },
         "summary": {
             "zh": "臺大舉辦第一屆「臺大藝術季」活動。",
@@ -395,7 +395,7 @@ var _Data = {
         "passed": true,
         "subject": {
             "zh": "臺大成立「國立臺灣大學衛生保健及醫療中心」。(無內文)",
-            "en": "National Taiwan University established the 'National Taiwan University Health Care and Medical Center'."
+            "en": "National Taiwan University established the 'National Taiwan University Health Care and Medical Center'.(no text)"
         },
         "summary": {
             "zh": "本校衛生保健組經衛生局核准更名「國立臺灣大學衛生保健及醫療中心」，並與健保局簽約正式開辦全民健保及僑保業務。",
@@ -408,8 +408,8 @@ var _Data = {
         "passed": true,
         "links": ["data/084013725校秘-長程校務發展白皮書.pdf"],
         "subject": {
-            "zh": "臺大長程校務發展白皮書。",
-            "en": "National Taiwan University Long-term Institutional Development White Paper."
+            "zh": "臺大長程校務發展白皮書。(無內文)",
+            "en": "National Taiwan University Long-term Institutional Development White Paper.(no text)"
         },
         "summary": {
             "zh": "本校為因應國內外環境變遷，規劃未來發展藍圖，製定「國立臺灣大學長程校務發展白皮書」。",
@@ -471,8 +471,8 @@ var _Data = {
         "links": ["https://www.vh.ntu.edu.tw/"],
         "icon": "list_pic6.png",
         "subject": {
-            "zh": "臺大家畜醫院新大樓正式啟用對外門診。",
-            "en": "NTU's Animal Hospital New Building Officially Opened for External Outpatient Services."
+            "zh": "臺大家畜醫院新大樓正式啟用對外門診。(無內文)",
+            "en": "NTU's Animal Hospital New Building Officially Opened for External Outpatient Services.(no text)"
         },
         "summary": {
             "zh": "本校家畜醫院因原房舍老舊，為容納新進醫療設備並提供學生完善的實習環境，獲教育部補助於民國84年5月建成新大樓，並於11月啟用，成為當時東南亞最具規模的動物醫院。隨後於民國86年7月1日更名為「動物醫院」。",
@@ -486,7 +486,7 @@ var _Data = {
         "passed": true,
         "subject": {
             "zh": "臺大通過校長陳維昭教授第1任期續任案。(無內文)",
-            "en": "NTU approved the reappointment of President Wei-Jao Chen for his first term."
+            "en": "NTU approved the reappointment of President Wei-Jao Chen for his first term.(no text)"
         },
         "summary": {
             "zh": "本校84學年度第2學期臨時校務會議投票通過校長陳維昭教授的第一任期續任案。",
@@ -556,8 +556,8 @@ var _Data = {
         "link_title_en": ["NTU Azalea Festival"],
         "links": ["https://event.ntu.edu.tw/azalea/2026/index.html"],
         "subject": {
-            "zh": "臺大舉辦首屆「臺大杜鵑花節」。",
-            "en": "NTU hosts the first 'NTU Azalea Festival'."
+            "zh": "臺大舉辦首屆「臺大杜鵑花節」。(無內文)",
+            "en": "NTU hosts the first 'NTU Azalea Festival'.(no text)"
         },
         "summary": {
             "zh": "本校首度舉辦「臺大杜鵑花節」，結合校園盛開的杜鵑花景觀，向高中生與大眾多元呈現各院系特色，至今已演變為本校最具代表性的年度校園傳統與招生宣傳盛事。",
@@ -641,8 +641,8 @@ var _Data = {
         "links": ["https://eecs.ntu.edu.tw/"],
         "icon": "list_pic14.png",
         "subject": {
-            "zh": "臺大成立電機學院。",
-            "en": "NTU establishes the College of Electrical Engineering."
+            "zh": "臺大成立電機學院。(無內文)",
+            "en": "NTU establishes the College of Electrical Engineering.(no text)"
         },
         "summary": {
             "zh": "本校奉教育部核准，於86年8月1日將原隸屬於工學院的電機工程學系暨研究所、光電工程學研究所等單位獨立出來，正式成立臺大的第9個學院。 ",
@@ -755,8 +755,8 @@ var _Data = {
             "https://sec.ntu.edu.tw/epaper/article.asp?num=688&sn=3461"
         ],
         "subject": {
-            "zh": "吳尊賢文教公益基金會捐贈2億元給臺大興建大樓。",
-            "en": "Wu Zunxian Educational Foundation donates 200 million TWD to NTU for building construction."
+            "zh": "吳尊賢文教公益基金會捐贈2億元給臺大興建大樓。(無內文)",
+            "en": "Wu Zunxian Educational Foundation donates 200 million TWD to NTU for building construction.(no text)"
         },
         "summary": {
             "zh": "吳尊賢先生感念過去40多年來受到臺大醫院的照顧，且臺大為國家培育無數人才，因此決定捐贈新台幣 2 億元給臺灣大學興建大樓，創下當時企業捐款國內大學的最高額紀錄。大樓也由臺大特別命名為「尊賢館」以示感謝與尊敬。",
@@ -812,8 +812,8 @@ var _Data = {
             "https://www.lib.ntu.edu.tw/"
         ],
         "subject": {
-            "zh": "臺大新總圖書館落成啟用。",
-            "en": "The new main library of NTU is completed and put into use."
+            "zh": "臺大新總圖書館落成啟用。(無內文)",
+            "en": "The new main library of NTU is completed and put into use.(no text)"
         },
         "summary": {
             "zh": "本校位於椰林大道端點、現今大家熟知的新總圖書館正式落成啟用，校方將各學院與系所的分散圖書集中典藏，大幅提升了學術研究的服務效率。",
@@ -861,13 +861,16 @@ var _Data = {
         "passed": false,
         "icon": "list_pic11.png",
         "subject": {
-            "zh": "陳校長於畢業紀念冊題字勉勵畢業生",
+            "zh": "陳校長於畢業紀念冊題字勉勵畢業生。",
             "en": "President Chen wrote an inscription in the graduation commemorative book to encourage the graduates."
         },
         "summary": {
             "zh": "資料來源-臺大圖書館特藏組",
             "en": "Source: Special Collections Division of National Taiwan University Library."
-        }
+        },
+        "photos": [
+            "87學年度畢冊.webp"
+        ]
     },
     "53": {
         "date": "1999.6.30",
@@ -877,8 +880,8 @@ var _Data = {
         "link_title_en": ["On Reclaiming the 817 Hospital Campus Land"],
         "links": ["https://ntualumnibm.ntu.edu.tw/bm.bimonthly.article/detail/sn/1531"],
         "subject": {
-            "zh": "臺大發起捍衛校地守夜活動。",
-            "en": "NTU initiates a vigil to defend the campus land."
+            "zh": "臺大發起捍衛校地守夜活動。(無內文)",
+            "en": "NTU initiates a vigil to defend the campus land.(no text)"
         },
         "summary": {
             "zh": "本校陳維昭校長率全校師生發起「捍衛校地守夜活動」爭取收回國軍817醫院之土地，後為臺大醫院公館院區。",
@@ -903,8 +906,8 @@ var _Data = {
         ],
         "icon": "list_pic12.png",
         "subject": {
-            "zh": "臺大法學院更名為社會科學院，並成立法律學院。",
-            "en": "The College of Law of NTU is renamed as the College of Social Sciences, and the College of Law is established."
+            "zh": "臺大法學院更名為社會科學院，並成立法律學院。(無內文)",
+            "en": "The College of Law of NTU is renamed as the College of Social Sciences, and the College of Law is established.(no text)"
         },
         "summary": {
             "zh": "本校「法學院」更名為「社會科學院」，所屬的「法律學系」則獨立改制為「法律學院」，為本校第10個學院。",
@@ -928,8 +931,8 @@ var _Data = {
             "https://annualstatistics.cc.ntu.edu.tw/"
         ],
         "subject": {
-            "zh": "臺大發行《國立臺灣大學統計年報》。",
-            "en": "NTU publishes the 'Annual Report of National Taiwan University'."
+            "zh": "臺大發行《國立臺灣大學統計年報》。(無內文)",
+            "en": "NTU publishes the 'Annual Report of National Taiwan University'.(no text)"
         },
         "summary": {
             "zh": "本校為了透過數據呈現學校各領域的發展、提升國際競爭力並強化與社會的良性互動，首度編修發行《統計年報》。",
@@ -991,8 +994,8 @@ var _Data = {
         "icon": "list_pic13.png",
         "links": ["https://www.ntucc.gov.tw/ntucc/page/institutional-archive?muid=57"],
         "subject": {
-            "zh": "臺大成立臺大醫學院附設醫院公館院區。",
-            "en": "National Taiwan University establishes the National Taiwan University Hospital Gongguan Branch."
+            "zh": "臺大成立臺大醫學院附設醫院公館院區。(無內文)",
+            "en": "National Taiwan University establishes the National Taiwan University Hospital Gongguan Branch.(no text)"
         },
         "summary": {
             "zh": "本校奉行政院核定接收國軍八一七醫院，改為本校醫學院附設醫院公館院區，該院區於98年停止服務，現址為「國立臺灣大學醫學院附設醫院癌醫中心分院」。",
@@ -1021,7 +1024,7 @@ var _Data = {
         "passed": true,
         "subject": {
             "zh": "臺大通過校長陳維昭教授第2任期續任案。(無內文)",
-            "en": "The university approves the reappointment of President Wei-Jao Chen for his second term."
+            "en": "The university approves the reappointment of President Wei-Jao Chen for his second term.(no text)"
         },
         "summary": {
             "zh": "本校88學年度第2學期臨時校務會議通過校長陳維昭教授的第2任期續任案。",
@@ -1067,8 +1070,8 @@ var _Data = {
         "icon": "list_pic14.png",
         "links": ["https://eecs.ntu.edu.tw/"],
         "subject": {
-            "zh": "臺大電機學院更名為<br>電機資訊學院。",
-            "en": "The College of Electrical Engineering at NTU is renamed as the College of Electrical and Computer Engineering."
+            "zh": "臺大電機學院更名為<br>電機資訊學院。(無內文)",
+            "en": "The College of Electrical Engineering at NTU is renamed as the College of Electrical and Computer Engineering.(no text)"
         }
     },
     "64": {
@@ -1113,7 +1116,7 @@ var _Data = {
         "passed": true,
         "subject": {
             "zh": "臺大綜合體育館竣工。(無內文)",
-            "en": "The NTU Comprehensive Gymnasium is completed."
+            "en": "The NTU Comprehensive Gymnasium is completed.(no text)"
         }
     },
     "67": {
@@ -1157,8 +1160,8 @@ var _Data = {
         ],
         "icon": ["list_pic16.png"],
         "subject": {
-            "zh": "臺大首次於校慶典禮頒發「名譽博士」。",
-            "en": "NTU presented an honorary doctorate for the first time during its anniversary ceremony."
+            "zh": "臺大首次於校慶典禮頒發「名譽博士」。(無內文)",
+            "en": "NTU presented an honorary doctorate for the first time during its anniversary ceremony.(no text)"
         },
         "summary": {
             "zh": "辜振甫先生於本校校慶典禮上，獲頒本校創校以來首座「名譽博士學位」。此榮銜不僅表彰辜振甫先生對國家、社會及臺大母校的長年卓越貢獻，更彰顯其堪為臺大人典範的崇高精神。",
@@ -1202,8 +1205,8 @@ var _Data = {
         "passed": true,
         "links": ["https://cols.ntu.edu.tw"],
         "subject": {
-            "zh": "臺大成立生命科學院。",
-            "en": "National Taiwan University established the College of Life Science."
+            "zh": "臺大成立生命科學院。(無內文)",
+            "en": "National Taiwan University established the College of Life Science.(no text)"
         },
         "summary": {
             "zh": "本校為順應世界潮流及未來生物科學的發展趨勢，成立生命科學院，理學院動、植物學系整併為生命科學系，為本校第11個學院。",
@@ -1250,8 +1253,8 @@ var _Data = {
         "icon": "list_pic18.png",
         "links": ["https://www.ylh.gov.tw/"],
         "subject": {
-            "zh": "署立雲林醫院改制「臺大醫院雲林分院」。",
-            "en": "Department of Health Yunlin Hospital restructured into the \"NTU Hospital Yunlin Branch\"."
+            "zh": "署立雲林醫院改制「臺大醫院雲林分院」。(無內文)",
+            "en": "Department of Health Yunlin Hospital restructured into the \"NTU Hospital Yunlin Branch\".(no text)"
         },
         "summary": {
             "zh": "行政院衛生署雲林醫院正式改制為「國立臺灣大學醫學院附設醫院雲林分院」，大幅提升臺灣中南部地區的醫療服務量能。",
@@ -1265,8 +1268,8 @@ var _Data = {
         "icon": "list_pic19.png",
         "links": ["https://www.bh.ntuh.gov.tw/"],
         "subject": {
-            "zh": "北護附醫整併為「臺大醫院北護分院」。",
-            "en": "The NTUNHS Affiliated Hospital has been integrated into the \"NTU Hospital Bei-Hu Branch.\""
+            "zh": "北護附醫整併為「臺大醫院北護分院」。(無內文)",
+            "en": "The NTUNHS Affiliated Hospital has been integrated into the \"NTU Hospital Bei-Hu Branch.\"(no text)"
         },
         "summary": {
             "zh": "國立臺北護理學院附設醫院正式整併為「國立臺灣大學醫學院附設醫院北護分院」。",
@@ -1344,8 +1347,8 @@ var _Data = {
         "link_title_en": ["NTU Gallery of University History Publications"],
         "links": ["https://press.ntu.edu.tw/tw/publish/show.php?act=book&refer=ntup_book00013&page=3&field=bser"],
         "subject": {
-            "zh": "國立臺灣大學校史稿(1928-2004)。",
-            "en": "Draft history of National Taiwan University (1928-2004)."
+            "zh": "國立臺灣大學校史稿(1928-2004)。(無內文)",
+            "en": "Draft history of National Taiwan University (1928-2004).(no text)"
         },
         "summary": {
             "zh": "本校出版中心6月出版的《國立臺灣大學校史稿：1928～2004》，是由項潔主編、丁亮等撰述，全書共分為十大專篇，全面梳理臺大從1928年日治時期「臺北帝國大學」創校至2004年間的發展脈絡。但因受限於體例和資料，略於前而詳於後；另因修纂時間稍嫌匆促，內容或有缺謬之處，唯有留待日後補正，這也是本書以「校史稿」為名之由。",
