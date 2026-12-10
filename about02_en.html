@@ -296,7 +296,7 @@
                             w_len = w_len + 1;
                             if(links !== undefined && linkslen === 0){
                                 $('#hr_list').append(yeardiv + '<a href="'+ links[0] +'" target="_blank"'+ yearid +' class="h_link nobg" data-aos="fade-up" data-index="'+ tindex +'"><span class="time">'+ time +'</span><span class="time_ce">'+ time_ce +'</span><br><span class="cht">'+ dbData['subject']['zh'] +'<br></span><span class="eng">'+ subject_eng +'</span><img src="images/'+ dbData['icon'] +'" alt="" class="list_pic" data-aos="flip-left">'+ linksdiv +'</a>');
-                            }else if(links !== undefined && linkslen > 0){
+                            }else{
                                 $('#hr_list').append(yeardiv + '<li'+ yearid +' class="h_link nobg" data-aos="fade-up" data-index="'+ tindex +'"><span class="time">'+ time +'</span><span class="time_ce">'+ time_ce +'</span><br><span class="cht">'+ dbData['subject']['zh'] +'<br></span><span class="eng">'+ subject_eng +'</span><img src="images/'+ dbData['icon'] +'" alt="" class="list_pic" data-aos="flip-left">'+ linksdiv +'</li>');
                             }
                         }else{
@@ -341,10 +341,6 @@
 
             function isMobileHintMode() {
                 return window.innerWidth <= 992 || isTouchDevice();
-            }
-
-            function isAllZoomMode() {
-                return window.innerWidth <= 1650 || isTouchDevice();
             }
 
             function destroyBigPhotoZoom() {
@@ -717,42 +713,27 @@
                 $bigPhoto.html('');
 
                 var isUrlImg = urls.indexOf(filename) !== -1;
-                var allZoom = isAllZoomMode();
                 var mobileHint = isMobileHintMode();
-                var useZoomMode = isUrlImg || allZoom;
-                currentRenderModeKey = (useZoomMode ? 'zoom' : 'extm') + ':' + (mobileHint ? 'mobile' : 'desktop');
+                currentRenderModeKey = 'zoom:' + (mobileHint ? 'mobile' : 'desktop');
 
                 var imgClass = 'img-fluid photo is-loading' + (isUrlImg ? ' big_pic' : '');
                 var $img = $('<img class="' + imgClass + '" alt="">');
                 var $loading = $('<div class="photo-loading" role="status" aria-live="polite"><div class="photo-spinner"></div><span>圖檔載入中...</span></div>');
                 $bigPhoto.append($img);
 
-                if (useZoomMode) {
-                    // urls 橫式圖（所有寬度）或視窗 <= 1650px／觸控裝置之全部圖片：皆支援單擊三段放大（250%->500%->還原）、滾輪縮放、兩指縮放、單指拖拉
-                    var hintText = mobileHint
-                        ? '單點放大 (250% / 500% / 還原) · 雙指縮放 · 單指拖拉'
-                        : '單擊放大 (250% / 500% / 還原) · 滾輪縮放 · 拖曳移動';
-                    initBigPhotoZoom($bigPhoto, $img, {
-                        enableWheel: true,
-                        enableMouseDrag: true,
-                        enableTouch: true,
-                        enableSingleClickZoom: true,
-                        showUI: true,
-                        hintText: hintText
-                    });
-                    $bigPhoto.find('.zoom-stage').append($loading);
-                } else {
-                    // 寬視窗 (> 1650px) 桌機直式圖：維持原本 extm 放大鏡，同時保留觸控筆電雙指縮放支援
-                    $bigPhoto.append($loading);
-                    initBigPhotoZoom($bigPhoto, $img, {
-                        enableWheel: false,
-                        enableMouseDrag: false,
-                        enableTouch: true,
-                        enableSingleClickZoom: false,
-                        showUI: false,
-                        touchOnlyLazyActivate: true
-                    });
-                }
+                // 所有圖片、所有視窗寬度皆統一使用單擊三段放大（250%->500%->還原）、滾輪縮放、兩指縮放、拖曳移動
+                var hintText = mobileHint
+                    ? '單點放大 (250% / 500% / 還原) · 雙指縮放 · 單指拖拉'
+                    : '單擊放大 (250% / 500% / 還原) · 滾輪縮放 · 拖曳移動';
+                initBigPhotoZoom($bigPhoto, $img, {
+                    enableWheel: true,
+                    enableMouseDrag: true,
+                    enableTouch: true,
+                    enableSingleClickZoom: true,
+                    showUI: true,
+                    hintText: hintText
+                });
+                $bigPhoto.find('.zoom-stage').append($loading);
 
                 var finished = false;
                 function finishLoad() {
@@ -761,11 +742,6 @@
                     if (currentPhotoFile !== filename || !$img[0].isConnected) return;
                     $img.removeClass('is-loading');
                     $loading.remove();
-                    if (!useZoomMode && !$bigPhoto.hasClass('zoom-active')) {
-                        $img.extm({
-                            squareOverlay: true,
-                        });
-                    }
                 }
 
                 function finishError() {
@@ -784,8 +760,7 @@
 
             $(window).on('resize', function() {
                 if (!currentPhotoFile || !$('#showModal').hasClass('show')) return;
-                var isUrlImg = urls.indexOf(currentPhotoFile) !== -1;
-                var nextModeKey = (isUrlImg || isAllZoomMode() ? 'zoom' : 'extm') + ':' + (isMobileHintMode() ? 'mobile' : 'desktop');
+                var nextModeKey = 'zoom:' + (isMobileHintMode() ? 'mobile' : 'desktop');
                 if (nextModeKey !== currentRenderModeKey) {
                     renderBigPhoto(currentPhotoFile);
                 }
@@ -943,6 +918,11 @@
             if (document.fonts && document.fonts.ready) {
                 document.fonts.ready.then(layoutEnglishTimeline);
             }
+
+            // 點擊項目內的超連結時停止事件冒泡，避免同時觸發 #showModal 看大圖
+            $('#hr_list').on('click', 'li.h_link a', function(e) {
+                e.stopPropagation();
+            });
 
             $('#float_nav').on('click', '.year', function() {
                 $('#float_nav .year').removeClass('active');

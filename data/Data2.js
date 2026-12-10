@@ -42,8 +42,8 @@ var _Data = {
             "en": "Dr. Wei-Jao Chen served as the 9th President of National Taiwan University."
         },
         "summary": {
-            "zh": "在教育部長郭為藩的監交下，本校校長一職由陳維昭教授繼任。",
-            "en": "Under the supervision of Minister of Education Kuo Wei-fan, Professor Wei-Jao Chen succeeded as President of National Taiwan University."
+            "zh": "在教育部長郭為藩的監交下，本校校長一職由陳維昭教授繼任，右圖為陳校長就職的誓詞。",
+            "en": "Under the supervision of Minister of Education Kuo Wei-fan, Professor Wei-Jao Chen succeeded as President of National Taiwan University. The image on the right shows the oath taken by President Chen upon assuming office."
         },
         "photos": [
             "082011754校人-亮點-誓詞.webp"
@@ -86,7 +86,7 @@ var _Data = {
         "twdate": "民國82年8月",
         "passed": true,
         "subject": {
-            "zh": "臺大夜間部自82學年度起單獨招生。",
+            "zh": "臺大夜間部自82學年度起單獨招生。(無內文)",
             "en": "NTU's Evening Division Began Admissions Separately Starting from the 82 Academic Year."
         },
         "summary": {
@@ -142,7 +142,7 @@ var _Data = {
         "twdate": "民國82年10月23日",
         "passed": true,
         "subject": {
-            "zh": "臺大成立「臺大哲學系事件調查小組」。",
+            "zh": "臺大成立「臺大哲學系事件調查小組」。(無內文)",
             "en": "NTU Established the 'NTU Philosophy Department Incident Investigation Team'."
         },
         "summary": {
@@ -223,7 +223,7 @@ var _Data = {
         "twdate": "民國83年4月30日",
         "passed": true,
         "subject": {
-            "zh": "臺大完成公館校地民宅的拆遷。",
+            "zh": "臺大完成公館校地民宅的拆遷。(無內文)",
             "en": "NTU has completed the demolition of civilian houses on its Gongguan campus."
         }
     },
@@ -248,7 +248,7 @@ var _Data = {
         "twdate": "民國83年8月",
         "passed": true,
         "subject": {
-            "zh": "臺大夜間部招生回歸夜大聯招。",
+            "zh": "臺大夜間部招生回歸夜大聯招。(無內文)",
             "en": "NTU's evening division admissions returned to the joint evening university entrance examination."
         },
         "summary": {
@@ -342,7 +342,7 @@ var _Data = {
         "date": "1995.4.19",
         "twdate": "民國84年4月19日",
         "passed": false,
-        "link_title": ["青春「證」明－國立臺灣大學不同年代學生證記述"],
+        "link_title": ["青春「證」明－國立臺灣大學不同年代<br>學生證記述"],
         "link_title_en": ["Youth 'Proof' - Different Eras of National Taiwan University Student ID Records"],
         "links": ["https://ntualumnibm.ntu.edu.tw/bm.bimonthly.article/detail/sn/261"],
         "subject": {
@@ -394,7 +394,7 @@ var _Data = {
         "twdate": "民國84年8月1日",
         "passed": true,
         "subject": {
-            "zh": "臺大成立「國立臺灣大學衛生保健及醫療中心」。",
+            "zh": "臺大成立「國立臺灣大學衛生保健及醫療中心」。(無內文)",
             "en": "National Taiwan University established the 'National Taiwan University Health Care and Medical Center'."
         },
         "summary": {
@@ -485,7 +485,7 @@ var _Data = {
         "twdate": "民國85年5月25日",
         "passed": true,
         "subject": {
-            "zh": "臺大通過校長陳維昭教授第1任期續任案。",
+            "zh": "臺大通過校長陳維昭教授第1任期續任案。(無內文)",
             "en": "NTU approved the reappointment of President Wei-Jao Chen for his first term."
         },
         "summary": {
@@ -867,10 +867,7 @@ var _Data = {
         "summary": {
             "zh": "資料來源-臺大圖書館特藏組",
             "en": "Source: Special Collections Division of National Taiwan University Library."
-        },
-        "photos": [
-            "87學年度畢冊.webp"
-        ]
+        }
     },
     "53": {
         "date": "1999.6.30",
@@ -1023,7 +1020,7 @@ var _Data = {
         "twdate": "民國89年5月",
         "passed": true,
         "subject": {
-            "zh": "臺大通過校長陳維昭教授第2任期續任案。",
+            "zh": "臺大通過校長陳維昭教授第2任期續任案。(無內文)",
             "en": "The university approves the reappointment of President Wei-Jao Chen for his second term."
         },
         "summary": {
@@ -1115,7 +1112,7 @@ var _Data = {
         "twdate": "民國90年4月",
         "passed": true,
         "subject": {
-            "zh": "臺大綜合體育館竣工。",
+            "zh": "臺大綜合體育館竣工。(無內文)",
             "en": "The NTU Comprehensive Gymnasium is completed."
         }
     },
@@ -1313,18 +1310,18 @@ var _Data = {
     "77": {
         "date": "2005.6.22",
         "twdate": "民國94年6月22日",
-        "passed": true,
+        "passed": false,
         "link_title": [
-            "臺灣大學校史館",
-            "臺大校史館粉絲專頁"
+            "臺大校史館粉絲專頁",
+            "臺灣大學校史館"
         ],
         "link_title_en": [
-            "NTU Gallery of University History",
-            "NTU Gallery of University History Facebook Page"
+            "NTU Gallery of University History Facebook Page",
+            "NTU Gallery of University History"
         ],
         "links": [
-            "https://historygallery.ntu.edu.tw/index.html",
-            "https://www.facebook.com/NTU.Musms.HistGall/?locale=zh_TW"
+            "https://www.facebook.com/NTU.Musms.HistGall/?locale=zh_TW",
+            "https://historygallery.ntu.edu.tw/index.html"
         ],
         "icon": "list_pic21.png",
         "subject": {
@@ -1334,7 +1331,10 @@ var _Data = {
         "summary": {
             "zh": "本校校史館在舊總圖書館二樓中央大閱覽室舉行揭牌開幕儀式，由時任校長陳維昭，以及前校長虞兆中、李嗣涔等人共同揭牌，同年11月7日正式對外開放參觀並提供導覽服務。",
             "en": "The University History Gallery held its unveiling and opening ceremony in the central reading room on the second floor of the Old Main Library. The unveiling was jointly performed by the then-President Wei-Jao Chen, along with former Presidents Yu Chao-chung and Lee Si-chen. On November 7 of the same year, the gallery officially opened to the public, offering guided tours."
-        }
+        },
+        "photos": [
+            "校史館揭幕活動.webp", "校史館籌館誌.webp", "陳校長為校史館揭幕致詞.webp"
+        ]
     },
     "78": {
         "date": "2005.6.22",
@@ -1344,8 +1344,8 @@ var _Data = {
         "link_title_en": ["NTU Gallery of University History Publications"],
         "links": ["https://press.ntu.edu.tw/tw/publish/show.php?act=book&refer=ntup_book00013&page=3&field=bser"],
         "subject": {
-            "zh": "臺大出版《國立臺灣大學校史稿：1928～2004》。",
-            "en": "NTU Press published <i>Draft History of National Taiwan University: 1928–2004</i>."
+            "zh": "國立臺灣大學校史稿(1928-2004)。",
+            "en": "Draft history of National Taiwan University (1928-2004)."
         },
         "summary": {
             "zh": "本校出版中心6月出版的《國立臺灣大學校史稿：1928～2004》，是由項潔主編、丁亮等撰述，全書共分為十大專篇，全面梳理臺大從1928年日治時期「臺北帝國大學」創校至2004年間的發展脈絡。但因受限於體例和資料，略於前而詳於後；另因修纂時間稍嫌匆促，內容或有缺謬之處，唯有留待日後補正，這也是本書以「校史稿」為名之由。",
