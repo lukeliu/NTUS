@@ -1936,6 +1936,7 @@ section.about {
 
 #history1 a.h_link.nobg:hover {
     color: #000;
+    border: 1px solid #fff;
 }
 
 #history1 .h_link.haslink:hover .time {
@@ -2478,43 +2479,43 @@ section.about {
 }
 
 #history1 .h_link[data-index="57"] {
-    left: 1130px;
-    top: 8060px;
+    left: 420px;
+    top: 8140px;
 }
 
 #history1 .h_link[data-index="58"] {
     left: 1130px;
-    top: 8260px;
+    top: 8060px;
 }
 
 #history1 .h_link[data-index="59"] {
     left: 1130px;
-    top: 8460px;
+    top: 8260px;
 }
 
 #history1 .h_link[data-index="60"] {
     left: 1130px;
-    top: 8560px;
+    top: 8360px;
 }
 
 #history1 .h_link[data-index="61"] {
     left: 1130px;
-    top: 8660px;
+    top: 8460px;
 }
 
 #history1 .h_link[data-index="62"] {
     left: 1130px;
-    top: 8760px;
+    top: 8560px;
 }
 
 #history1 .h_link[data-index="63"] {
     left: 1130px;
-    top: 8860px;
+    top: 8660px;
 }
 
 #history1 .h_link[data-index="64"] {
     left: 1130px;
-    top: 9110px;
+    top: 8910px;
 }
 
 #history1 .h_link[data-index="65"] {
@@ -2649,7 +2650,7 @@ section.about {
 #history1 .h_link[data-index="68"] .list_pic {
     position: absolute;
     left: 236px;
-    top: 12px;
+    top: 52px;
 }
 #history1 .h_link[data-index="69"] .list_pic {
     margin: -10px 0 -10px -40px;
@@ -2768,7 +2769,7 @@ section.about {
 }
 #h_pic .h_pic[index="12"] {
     left: 570px;
-    top: 8234px;
+    top: 8345px;
 }
 #h_pic .h_pic[index="13"] {
     left: 335px;
@@ -2776,7 +2777,7 @@ section.about {
 }
 #h_pic .h_pic[index="14"] {
     left: 1369px;
-    top: 8769px;
+    top: 8677px;
 }
 #h_pic .h_pic[index="15"] {
     left: 1220px;

@@ -78,7 +78,7 @@ var _Data = {
             "en": "The University, in conjunction with various sectors of the campus and society, has formulated the \"National Taiwan University Student Emergency Relief Fund Implementation Plan\" to provide appropriate consolation for students who encounter misfortunes or require urgent assistance."
         },
         "photos": [
-            "082013097校訓-1.webp","082013097校訓-2.webp","082013097校訓-3.webp","082013097校訓-4.webp"
+            "082013097校訓-1.webp","082013097校訓-3.webp","082013097校訓-4.webp"
         ]
     },
     "06": {
@@ -163,7 +163,7 @@ var _Data = {
             "en": "The independent recruitment of the evening division was successful due to careful planning, but it conflicted with the joint enrollment of the night university, resulting in fewer applicants. After balancing income and expenses, the university incurred a deficit of over 860,000 yuan."
         },
         "photos": [
-            "082023022校夜教-1.webp","082023022校夜教-2.webp","082023022校夜教-3.webp","082023022校夜教-4.webp","082023022校夜教-5.webp","082023022校夜教-6.webp","082023022校夜教-7.webp","082023022校夜教-8.webp","082023022校夜教-9.webp","082023022校夜教-10.webp","082023022校夜教-11.webp","082023022校夜教-12.webp","082023022校夜教-13.webp","082023022校夜教-14.webp","082023022校夜教-15.webp"
+            "082023022校夜教-1.webp","082023022校夜教-2.webp","082023022校夜教-3.webp","082023022校夜教-4.webp","082023022校夜教-5.webp","082023022校夜教-6.webp","082023022校夜教-7.webp","082023022校夜教-8.webp"
         ]
     },
     "12": {
@@ -199,7 +199,7 @@ var _Data = {
             "en": "In order to construct new facilities, the university plans to demolish existing buildings on the expropriated land after April 29, 1994. This announcement is made to inform all parties concerned and request them to complete the demolition and relocation within the specified period for the smooth progress of the construction project."
         },
         "photos": [
-            "083002263校總-1.webp","083002263校總-2.webp","083002263校總-3.webp"
+            "083002263校總-1.webp","083002263校總-3.webp"
         ]
     },
     "14": {
@@ -215,7 +215,7 @@ var _Data = {
             "en": "In order to effectively manage motorcycles and bicycles on campus, the university formulated the 'Interim Regulations for Parking Management of Motorcycles and Bicycles in the Main Campus' in January. All motorcycles and bicycles parked on campus must apply for identification tags; starting from April 1, vehicles without posted identification tags will be towed."
         },
         "photos": [
-            "083003968校總-1.webp","083003968校總-2.webp"
+            "083003968校總-1.webp"
         ]
     },
     "15": {
@@ -302,7 +302,7 @@ var _Data = {
             "en": "To safeguard university property, NTU sent an official letter urging the Army Headquarters and the 817 Military Hospital to cease occupation and vacate and return the land as soon as possible."
         },
         "photos": [
-            "083020343校總-1.webp","083020343校總-2.webp"
+            "083020343校總-1.webp"
         ]
     },
     "21": {
@@ -319,7 +319,7 @@ var _Data = {
             "en": "National Taiwan University plans to host the first 'NTU Art Season' event in May, and President Chen has invited various sectors to show their support and assistance."
         },
         "photos": [
-            "084003392校秘-1.webp","084003392校秘-2.webp"
+            "084003392校秘-1.webp"
         ]
     },
     "22": {
@@ -335,7 +335,7 @@ var _Data = {
             "en": "To establish and develop educational and academic exchange relations with Peking University and promote friendly cooperation based on the principles of equality and reciprocity, both sides signed the 'Memorandum of Understanding for Academic Exchange between NTU and Peking University'."
         },
         "photos": [
-            "084004250校聯-亮點-備忘錄-1.webp","084004250校聯-亮點-備忘錄-2.webp","084004250校聯-亮點-備忘錄-3.webp"
+            "084004250校聯-亮點-備忘錄-1.webp","084004250校聯-亮點-備忘錄-3.webp"
         ]
     },
     "23": {
@@ -386,7 +386,7 @@ var _Data = {
             "en": "On June 30, 1995, the NTU University Council passed two resolutions regarding the handling of the Philosophy Department Incident."
         },
         "photos": [
-            "084008703校秘-1.webp","084008703校秘-2.webp"
+            "084008703校秘-1.webp"
         ]
     },
     "26": {
@@ -529,7 +529,7 @@ var _Data = {
             "en": "The Ministry of Education approved the establishment regulations for the NTU Publishing Center, with Professor Yang Ping-Shi appointed as the director. Since its inception, the center has published several significant academic series and university history books, such as 'The Complete Works of Yin Hai-Guang' and 'Draft History of NTU'."
         },
         "photos": [
-            "086001726R-1.webp","086001726R-2.webp","086001726R-3.webp"
+            "086001726R-1.webp" ,"086001726R-3.webp"
         ]
     },
     "35": {
@@ -545,7 +545,7 @@ var _Data = {
             "en": "The university hosts the first 'NTU Azalea Festival', inviting Minister Wu Jing of the Ministry of Education and distinguished guests to participate in the opening ceremony."
         },
         "photos": [
-            "086002852校秘-1.webp","086002852校秘-2.webp","086002852校秘-3.webp"
+            "086002852校秘-1.webp","086002852校秘-3.webp"
         ]
     },
     "36": {
@@ -612,7 +612,7 @@ var _Data = {
             "en": "NTU's 'April 6th Incident Data Collection Group' formally submitted its final report at the June University Council meeting. This marked an important milestone in the university's official documentation and historical redress of the 1949 White Terror 'April 6th Incident' at NTU and NTNU."
         },
         "photos": [
-            "086010062校秘-1.webp","086010062校秘-2.webp","086010062校秘-3.webp"
+            "086010062校秘-1.webp","086010062校秘-3.webp"
         ]
     },
     "40": {
@@ -631,7 +631,7 @@ var _Data = {
             "en": "To enhance the quality of teaching and research while considering overall development, NTU passed the 'Evaluation Regulations for Teaching and Research Units' in a university council meeting, to be fully implemented in the following academic year (86th academic year). This system, chaired by the university president, is designed to complete a comprehensive review of all colleges, departments, institutes, and research centers within 3 to 5 years."
         },
         "photos": [
-            "086011246校教-1.webp","086011246校教-2.webp","086011246校教-3.webp","086011246校教-4.webp","086011246校教-5.webp"
+            "086011246校教-1.webp","086011246校教-2.webp","086011246校教-5.webp"
         ]
     },
     "41": {
@@ -663,7 +663,7 @@ var _Data = {
             "en": "To uphold faculty honor and enhance the standards of teaching, research, and service, the university formulated the 'National Taiwan University Faculty Evaluation Criteria'."
         },
         "photos": [
-            "087001251校秘-1.webp","087001251校秘-2.webp","087001251校秘-3.webp"
+            "087001251校秘-1.webp","087001251校秘-2.webp"
         ]
     },
     "43": {
@@ -927,7 +927,7 @@ var _Data = {
             "NTU Annual Statistical Report 1999–2025"
         ],
         "links": [
-            "https://ntuacc.cc.ntu.edu.tw/acchome/statis1998/preface.htm/",
+            "https://ntuacc.cc.ntu.edu.tw/acchome/statis1998/preface.htm",
             "https://annualstatistics.cc.ntu.edu.tw/"
         ],
         "subject": {
@@ -983,7 +983,7 @@ var _Data = {
             "en": "To ensure the integrity of campus space and the safety of faculty and students, NTU actively sought to reclaim Zhoushan Road, which is owned by the university. After extensive negotiations and communications with the Taipei City Government, approval was finally granted, and on December 31, 1999, the city government officially announced the closure of the road."
         },
         "photos": [
-            "089000195-1.webp","089000195-2.webp"
+            "089000195-1.webp"
         ]
     },
     "58": {
@@ -1060,7 +1060,7 @@ var _Data = {
             "en": "The plan for establishing a branch in Yunlin has been preliminarily approved by the Executive Yuan."
         },
         "photos": [
-            "089016826-1.webp","089016826-2.webp","089016826-3.webp","089016826-4.webp"
+            "089016826-1.webp","089016826-2.webp","089016826-3.webp"
         ]
     },
     "63": {
@@ -1226,7 +1226,7 @@ var _Data = {
             "en": "Under the mediation of the Ministry of Education, the hospital affiliated with the National Taipei College of Nursing was merged into the hospital affiliated with this university's College of Medicine."
         },
         "photos": [
-            "092023847-1.webp","092023847-2.webp"
+            "092023847-1.webp"
         ]
     },
     "72": {
@@ -1243,7 +1243,7 @@ var _Data = {
             "en": "The Ministry of Education has granted in-principle approval for the university's \"Plan for the Reorganization of the Department of Health Yunlin Hospital into the Yunlin Branch of National Taiwan University Hospital.\""
         },
         "photos": [
-            "093003724-1.webp","093003724-2.webp"
+            "093003724-1.webp"
         ]
     },
     "73": {
@@ -1343,7 +1343,7 @@ var _Data = {
         "date": "2005.6.22",
         "twdate": "民國94年6月22日",
         "passed": true,
-        "link_title": ["臺灣大學校史館書籍"],
+        "link_title": ["國立臺灣大學校史稿(1928-2004)"],
         "link_title_en": ["NTU Gallery of University History Publications"],
         "links": ["https://press.ntu.edu.tw/tw/publish/show.php?act=book&refer=ntup_book00013&page=3&field=bser"],
         "subject": {

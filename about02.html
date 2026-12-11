@@ -722,7 +722,7 @@
                 // 所有圖片、所有視窗寬度皆統一使用單擊三段放大（250%->500%->還原）、滾輪縮放、兩指縮放、拖曳移動
                 var hintText = mobileHint
                     ? '單點放大 (250% / 500% / 還原) · 雙指縮放 · 單指拖拉'
-                    : '單擊放大 (250% / 500% / 還原) · 滾輪縮放 · 拖曳移動';
+                    : '單擊放大 (250% / 500% / 還原) · 滾輪縮放 · 拖曳移動 · ←→ 切換項目 · ↑↓ 切換圖片';
                 initBigPhotoZoom($bigPhoto, $img, {
                     enableWheel: true,
                     enableMouseDrag: true,
@@ -937,6 +937,38 @@
                 index = index.toString();
                 // console.log('index2 : '+index);
                 SetData(index, 'default');
+            });
+
+            // 鍵盤方向鍵控制：左右切換上一筆／下一筆，上下切換左下小圖看大圖（僅在 #showModal 開啟時作用）
+            $(document).on('keydown', function(e) {
+                if (!$('#showModal').hasClass('show')) return;
+                if (e.altKey || e.ctrlKey || e.metaKey) return;
+                var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+                if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+
+                if (e.key === 'ArrowLeft' || e.keyCode === 37) {
+                    e.preventDefault();
+                    $('#button_left').trigger('click');
+                } else if (e.key === 'ArrowRight' || e.keyCode === 39) {
+                    e.preventDefault();
+                    $('#button_right').trigger('click');
+                } else if (e.key === 'ArrowUp' || e.keyCode === 38 || e.key === 'ArrowDown' || e.keyCode === 40) {
+                    e.preventDefault();
+                    var $photos = $('#List_Photo .photo');
+                    if ($photos.length <= 1) return;
+                    var curIdx = $photos.index($photos.filter('.active'));
+                    if (curIdx < 0) curIdx = 0;
+                    var step = (e.key === 'ArrowUp' || e.keyCode === 38) ? -1 : 1;
+                    var nextIdx = (curIdx + step + $photos.length) % $photos.length;
+                    var $next = $photos.eq(nextIdx);
+                    $photos.removeClass('active');
+                    $next.addClass('active');
+                    var filename = $next.attr('data-file') || ($next.attr('big') || '').replace(/^\/?data\/img\//, '');
+                    if (filename) renderBigPhoto(filename);
+                    if ($next[0] && $next[0].scrollIntoView) {
+                        $next[0].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+                    }
+                }
             });
 
             $('#List_Photo').on('click', '.photo.active', function() {
