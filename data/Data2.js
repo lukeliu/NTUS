@@ -1195,7 +1195,7 @@ var _Data = {
             "en": "With the approval of the Ministry of Education, the College of Agriculture has been renamed the College of Bioresources and Agriculture; additionally, a College of Life Science was established, effective from the 2003–2004 academic year."
         },
         "photos": [
-            "091026304-1.webp","091026304-2.webp","091026304-3.webp","091026304-4.webp"
+            "091026304-1.webp","091026304-2.webp","091026304-3.webp"
         ]
     },
     "70": {
