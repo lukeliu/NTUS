@@ -118,7 +118,7 @@ var _Data = {
             "en": "Rector Wu Shuqing of Peking University had invited President Chen to visit Peking University on August 24, 1993. However, President Chen, who had just taken over the administration, was overwhelmed with duties and unable to make the trip."
         },
         "photos": [
-            "082018340校秘-亮點-北大邀請函-1.webp","082018340校秘-亮點-北大邀請函-2.webp","082018340校秘-亮點-北大邀請函-3.webp","082018340校秘-亮點-北大邀請函-4.webp"
+            "082018340校秘-亮點-北大邀請函-1.webp","082018340校秘-亮點-北大邀請函-2.webp","082018340校秘-亮點-北大邀請函-3.webp"
         ]
     },
     "09": {
@@ -529,7 +529,7 @@ var _Data = {
             "en": "The Ministry of Education approved the establishment regulations for the NTU Publishing Center, with Professor Yang Ping-Shi appointed as the director. Since its inception, the center has published several significant academic series and university history books, such as 'The Complete Works of Yin Hai-Guang' and 'Draft History of NTU'."
         },
         "photos": [
-            "086001726R-1.webp" ,"086001726R-3.webp"
+            "086001726R-1.webp" ,"086001726R-2.webp"
         ]
     },
     "35": {
