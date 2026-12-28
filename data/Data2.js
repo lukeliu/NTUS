@@ -650,7 +650,7 @@ var _Data = {
         "twdate": "民國86年4月23日",
         "passed": false,
         "subject": {
-            "zh": "臺大大學講座設置辦法。",
+            "zh": "臺大設置「大學講座辦法」。",
             "en": "NTU University Chair Professorship Establishment Regulations."
         },
         "summary": {
