@@ -1415,11 +1415,11 @@ var _Data = {
         "icon": "list_pic20.png",
         "subject": {
             "zh": "臺大「大學廣場」完工。",
-            "en": "NTU's \"University Plaza\" was completed."
+            "en": "NTU's \"The University Promenade\" was completed."
         },
         "summary": {
             "zh": "本校校門口廣場改善完工並命名為「大學廣場」。",
-            "en": "The renovation project for the plaza at the University's main entrance was completed, and the plaza was named \"University Plaza.\""
+            "en": "The renovation project for the plaza at the University's main entrance was completed, and the plaza was named \"The University Promenade\""
         },
         "photos": [
             "大學廣場-1.webp",
